@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>반뼘 열기</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* 이 페이지에만: 누르는 버튼 (초대 페이지 옛 판과 같은 모양) */
+  main{max-width:480px}
+  .btn{display:block;width:100%;min-height:52px;padding:14px 18px;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:17px;text-align:center;text-decoration:none;cursor:pointer}
+  .btn.main{background:var(--accent);color:#fff;margin-top:12px}
+  .btn.sub{background:var(--soft);color:var(--ink);margin-top:10px}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+  @media (prefers-color-scheme:dark){.btn.main{color:#1A1216}}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<!-- 카카오 채널 안내 ②③의 [반뼘 열기] 버튼이 여는 곳 (기준 39절): https://banppyeom.co.kr/open/?from=kakao&m=2 · m=3
+     코드는 없다. 안드로이드는 한 번 앱 열기를 해 보고 앱이 없으면 Play 스토어, 아이폰은 누르는 버튼만 (저절로 넘기면 사파리 오류 창) -->
+<main>
+<header>
+  <a class="brand" href="../index.html">반뼘</a>
+  <h1>반뼘 앱에서 이어서 해 주세요</h1>
+  <p class="meta">반뼘을 열고 <b>커플 연결</b> 화면에서 새 코드를 만들거나, 연인에게 받은 코드를 넣으면 돼요.</p>
+</header>
+
+<!-- 안드로이드 -->
+<div id="android" hidden>
+  <a class="btn main" id="open" href="#">반뼘 앱에서 열기</a>
+  <p class="meta" style="margin-top:10px">앱이 없으면 Play 스토어로 가요.</p>
+</div>
+
+<!-- 아이폰: 누르는 버튼만 -->
+<div id="ios" hidden>
+  <a class="btn main" id="iosOpen" href="banppyeom://">반뼘 앱에서 열기</a>
+  <a class="btn sub" id="appStore" href="https://apps.apple.com/kr/app/id6839071311">App Store에서 받기</a>
+  <p class="meta" style="margin-top:10px">열리지 않으면 App Store에서 받은 뒤 반뼘을 열어 주세요.</p>
+</div>
+
+<!-- 그 밖(PC 등) -->
+<div id="other" class="soft" hidden>
+  <p style="margin-top:0"><b>휴대폰에서 반뼘 앱을 열어 주세요</b></p>
+  <p class="meta">앱이 없으면 <a href="https://apps.apple.com/kr/app/id6839071311">App Store</a> · <a href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom">Google Play</a>에서 받을 수 있어요.</p>
+</div>
+
+<noscript><p class="box">휴대폰에서 반뼘 앱을 열어 주세요.</p></noscript>
+
+<footer>상호 판타레이 · 이메일 <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a></footer>
+</main>
+<script>
+var PACKAGE = 'com.pantarei.banppyeom';
+var STORE = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+var APP_STORE = 'https://apps.apple.com/kr/app/id6839071311';
+// 방문 수집을 보낼 곳 (초대 페이지와 같은 함수). 비어 있으면 아무것도 보내지 않는다 — 리드가 주소만 넣는다
+var INVITE_LOG_URL = '';
+
+// 안드로이드 앱 열기: banppyeom:// 로 열고, 앱이 없으면 Play 스토어로
+function intentUrl() {
+  return 'intent://#Intent;scheme=banppyeom;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+}
+function isIos(ua, touchPoints) {
+  return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touchPoints > 1);
+}
+// from(영문 소문자·숫자·_ 20자까지)·m(숫자 2자리까지)만
+function parseFrom(search) {
+  var f = /[?&]from=([^&#]*)/.exec(search || ''), m = /[?&]m=([^&#]*)/.exec(search || '');
+  return { from: f && /^[a-z0-9_]{1,20}$/.test(f[1]) ? f[1] : null, m: m && /^[0-9]{1,2}$/.test(m[1]) ? m[1] : null };
+}
+
+if (typeof document !== 'undefined') {
+  var $ = function (id) { return document.getElementById(id); };
+  var src = parseFrom(location.search);
+  // 싣는 것: 사건 이름·누른 버튼·from·m·코드 있음 여부(이 페이지는 늘 없음)만
+  var track = function (event, button) {
+    if (!INVITE_LOG_URL) return;
+    var b = { event: event, from: src.from, m: src.m, has_code: false, page: 'open' };
+    if (button) b.button = button;
+    var body = JSON.stringify(b);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(INVITE_LOG_URL, new Blob([body], { type: 'text/plain' }))) return;
+      if (typeof fetch === 'function') fetch(INVITE_LOG_URL, { method: 'POST', body: body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function () {});
+    } catch (e) { /* 수집이 안 돼도 페이지는 그대로 */ }
+  };
+  track('invite_web_viewed');
+
+  if (/Android/i.test(navigator.userAgent)) {
+    $('android').hidden = false;
+    $('open').href = intentUrl();
+    $('open').addEventListener('click', function () { track('invite_web_tapped', 'open_app'); });
+    // 한 번은 저절로 앱을 열어 본다 (카카오톡 안 브라우저가 막으면 위 버튼). 뒤로 가기·새로고침으로 다시 열리면 버튼만
+    var KEY = 'banppyeom-open-tried', tried = false;
+    try { tried = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1'); } catch (e) { /* 막힌 곳은 매번 한 번 */ }
+    if (!tried) setTimeout(function () { location.href = intentUrl(); }, 300);
+  } else if (isIos(navigator.userAgent, navigator.maxTouchPoints || 0)) {
+    $('ios').hidden = false;
+    $('iosOpen').addEventListener('click', function () { track('invite_web_tapped', 'open_app'); });
+    $('appStore').addEventListener('click', function () { track('invite_web_tapped', 'app_store'); });
+  } else {
+    $('other').hidden = false;
+  }
+}
+</script>
+</body>
+</html>

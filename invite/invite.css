@@ -1,0 +1,74 @@
+/* 반뼘 초대 소개 페이지 (2026-12-03 마케팅 시안 A '초대장 먼저' 확정, 2026-12-05 실제 페이지로 옮김)
+   세계: 소개 사이트(web/policies/style.css)의 분홍 종이 색 그대로 + 스토어 스크린샷의 손글씨(Gaegu)는 코드 표 한 군데만
+   레이아웃: 한 줄로 내려가는 폰 화면, 아래에 늘 떠 있는 스토어 버튼 띠 */
+:root{
+  --bg:#FFF6F8; --card:#FFFFFF; --ink:#3E2532; --sub:#7D5E6C; --line:#F0D3DD; --accent:#C23A5E; --soft:#FFEAF0; --paper:#FFF8EE;
+  --bar:rgba(255,246,248,.92); --on-accent:#FFFFFF;
+  --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --hand:"Gaegu","Apple SD Gothic Neo",cursive;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1A1216; --card:#241920; --ink:#F7E8EF; --sub:#C2A3B2; --line:#4A3440; --accent:#FF8FAE; --soft:#33232B; --paper:#2A1D23;
+  --bar:rgba(26,18,22,.92); --on-accent:#1A1216; color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.7;word-break:keep-all;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));
+  padding-block:22px calc(150px + env(safe-area-inset-bottom,0px))}
+::selection{background:var(--accent);color:var(--on-accent)}
+main{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:56px}
+a{color:var(--accent);text-underline-offset:3px}
+.brand{font-weight:800;font-size:16px;color:var(--accent);text-decoration:none;letter-spacing:-.01em}
+h1{font-size:clamp(26px,7.4vw,38px);line-height:1.25;letter-spacing:-.035em;margin:10px 0 0;text-wrap:balance;font-weight:800}
+h2{font-size:24px;line-height:1.32;letter-spacing:-.03em;margin:0;text-wrap:balance;font-weight:800}
+p{margin:0}
+.lead{color:var(--sub);font-size:17px;margin-top:12px}
+.sub{color:var(--sub);font-size:15px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* 초대 코드 표: 분홍 종이 위 손글씨 한 줄 + 큰 코드 (소개 사이트·스토어와 이어지는 유일한 손글씨) */
+.ticket{background:var(--paper);border:1.5px dashed var(--line);border-radius:22px;padding:20px 20px 18px;position:relative;
+  background-image:radial-gradient(rgba(200,150,120,.10) 1.2px,transparent 1.2px);background-size:13px 13px}
+.ticket .hand{font-family:var(--hand);color:var(--accent);font-size:22px;line-height:1.2}
+.ticket .code{font-size:38px;font-weight:800;letter-spacing:.18em;font-variant-numeric:tabular-nums;margin:6px 0 2px;user-select:all;-webkit-user-select:all}
+.ticket .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ticket .note{font-size:14px;color:var(--sub);margin-top:8px}
+.ticket .note b{color:var(--ink)}
+.copy{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:7px 14px;cursor:pointer}
+.copy:focus-visible,.store:focus-visible,.open:focus-visible,.hint button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.open{display:inline-block;font-size:14px;font-weight:700;margin-top:10px}
+
+/* 폰 화면 그림: 실제 앱 캡처 */
+.shot{display:block;width:100%;border-radius:26px;border:7px solid #2B1F24;background:#fff;box-shadow:0 18px 40px rgba(120,50,80,.16)}
+.shot.cut{border-bottom:0;border-radius:26px 26px 0 0;box-shadow:none}
+.frame{overflow:hidden;border-radius:26px 26px 0 0}
+.feature{display:flex;flex-direction:column;gap:16px}
+.say{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 12px;font-weight:700;font-size:15px}
+
+/* 약속 목록 */
+.promise{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.promise li{display:flex;gap:12px;align-items:flex-start}
+.promise svg{flex:none;margin-top:4px}
+
+/* 아래에 늘 떠 있는 스토어 띠 */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.bar .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.store{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;font-weight:800;font-size:16px;text-decoration:none;
+  background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.store.main{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.store svg{flex:none}
+.bar .hint{font-size:12.5px;color:var(--sub);text-align:center;margin:0}
+.bar .hint b{color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+footer{color:var(--sub);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){.ticket{animation:land .6s cubic-bezier(.16,1,.3,1) both}
+  @keyframes land{from{transform:translateY(10px) rotate(-1deg)}to{transform:none}}}
+/* 코드 없이 열렸을 때(카카오 채널 안내 등)·틀린 코드일 때 코드 표 자리 한 줄 */
+.ticket .plain{font-size:17px;font-weight:700}
+.ticket .bad-title{font-weight:800}
+.ticket .done{font-size:14px;color:var(--sub);margin-top:6px;min-height:1.5em}
+/* 아래 띠의 받은 코드: 누르면 복사 */
+.bar .hint button{font:inherit;font-weight:800;color:var(--ink);background:none;border:0;padding:0 2px;cursor:pointer;
+  font-variant-numeric:tabular-nums;letter-spacing:.06em;text-decoration:underline dotted;text-underline-offset:3px}
+[hidden]{display:none!important}
