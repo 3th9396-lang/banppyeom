@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>반뼘 - 커플 위치 공유 앱 | 연인과 고른 만큼만</title>
-<meta name="description" content="&quot;퇴근 (평소보다 2시간 늦게)&quot;처럼 연인의 하루를 말로 알려 주는 커플 위치 공유 앱, 반뼘. 둘이 고른 만큼만 나누고 언제든 혼자 멈출 수 있어요. 무료로 시작, 반뼘+ 7일 무료.">
+<meta name="description" content="연인과 둘이서만 쓰는 커플 위치 공유 앱, 반뼘. 지도 위 하루 발자국과 &quot;회사 4시간째&quot;처럼 말로 알려 주는 상태로 서로의 하루가 보여요. 둘이 고른 만큼만 나누고 언제든 혼자 멈춰요. 무료로 시작, 반뼘+ 7일 무료.">
 <meta name="naver-site-verification" content="3a338dba4480f2124f4131e62fcf26443441faff" />
 <link rel="canonical" href="https://banppyeom.co.kr/">
 <meta property="og:title" content="반뼘 - 연인과 고른 만큼만 나누는 위치">
@@ -17,145 +17,572 @@
 <meta property="og:image:height" content="630">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MobileApplication","name":"반뼘","alternateName":"반뼘 - 커플 위치 공유","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","url":"https://banppyeom.co.kr/","description":"연인과 서로 동의해 고른 만큼만 위치를 나누는 커플 앱. 지도 위 점 대신 말로 알려 줘요.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"판타레이","url":"https://banppyeom.co.kr/","sameAs":["https://blog.naver.com/banppyeom","https://play.google.com/store/apps/details?id=com.pantarei.banppyeom","https://apps.apple.com/kr/app/id6839071311"]}}</script>
 <meta name="facebook-domain-verification" content="j08vd0u07q3wqc1tuy5jxen4dpfl6s" />
-<meta name="theme-color" content="#FFE6EE">
+<!-- 아이폰 사파리 스마트 앱 배너 (기준 5절 구글 ⑤) -->
+<meta name="apple-itunes-app" content="app-id=6839071311">
+<meta name="theme-color" content="#FFF0C7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&text=plus&display=swap">
 <style>
-/* 반뼘 소개 첫 화면 (시안 'C+B 섞기' 추천안). 색은 앱 테마 A 마시멜로 핑크 */
-:root{--bg:#FFF6F8;--hero:#FFE6EE;--ink:#2E1F27;--deep:#4A2B3A;--sub:#7A5466;--line:#F3D3DF;--accent:#C2547E;
-  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+/* 반뼘 소개 첫 화면 — 개편 B2 '지도·발자국 먼저' (2026-12-08 대표 확정, 기준 6절).
+   주소 하나·파일 하나: PC는 B2 배치, 폭 760px 이하는 모바일판 배치 + 아래 스토어 두 버튼 띠.
+   색은 앱 테마 A 마시멜로 핑크, 글꼴은 Pretendard가 있으면 그것, 없으면 Noto Sans KR */
+:root{
+  --bg:#FFF6F8; --soft:#FFEAF0; --hero:#FFE6EE; --pink:#F7A8C0; --pink2:#FFCCDB;
+  --ink:#2E1F27; --deep:#4A2B3A; --sub:#7A5466; --line:#F3D3DF; --accent:#A23D64; --butter2:#FFF0C7;
+  --map:#FFF2F5;
+  --shadow:0 12px 30px rgba(122,52,84,.14); --shadow-s:0 6px 16px rgba(122,52,84,.12);
+  --sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --hand:"Gaegu","Pretendard",cursive;
+}
 *{box-sizing:border-box}
-html{color-scheme:light}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
-a{color:inherit}
-.in{max-width:560px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
-h1,h2,p{margin:0}
-.hero{background:var(--hero);text-align:center;overflow:hidden}
-.hero .in{padding-top:48px}
-.brand{font-weight:900;font-size:15px;color:var(--accent);margin-bottom:18px;letter-spacing:.02em}
-h1{font-size:clamp(27px,6.6vw,38px);line-height:1.3;margin:0 0 24px;font-weight:900;letter-spacing:-.02em;color:var(--deep);text-wrap:balance}
-.stores{display:flex;gap:8px;flex-wrap:wrap;max-width:420px;margin:0 auto}
-.store{flex:1 1 140px;display:flex;align-items:center;gap:8px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.25;background:var(--deep);color:#fff;text-align:left;cursor:default}
-.store b{display:block;font-size:14px}
-.store .si{flex:none;font-size:13px;opacity:.85}
-a.store{text-decoration:none;cursor:pointer}
-.lock{max-width:380px;margin:4px auto 26px;border-radius:24px;padding:22px 14px 16px;background:linear-gradient(180deg,#3B2B4F,#7A4B6B 60%,#D98FA4);color:#fff;display:grid;gap:9px;box-shadow:0 18px 40px rgba(74,43,58,.22)}
-.lock .clock{font-size:52px;font-weight:500;line-height:1;letter-spacing:-.02em}
-.lock .date{font-size:13px;opacity:.85;margin-bottom:6px}
-.push{background:rgba(255,255,255,.94);border-radius:16px;padding:10px 12px;display:grid;grid-template-columns:30px 1fr;gap:10px;text-align:left;color:var(--ink)}
-.push.old{opacity:.84;transform:scale(.97)}
-.push .ic{width:30px;height:30px;border-radius:8px;background:#F7A8C0;display:grid;place-items:center}
-.push .t{font-size:11.5px;color:#8A7480;display:flex;justify-content:space-between}
-.push .m{font-size:15px;font-weight:700;line-height:1.4}
-.push .s{font-size:13.5px;color:var(--sub)}
-.strip{margin-top:30px}
-.strip{position:relative}
-.track{list-style:none;margin:0;padding:6px max(22px,calc(50vw - 520px)) 18px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(22px,calc(50vw - 520px));-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
-.track::-webkit-scrollbar{display:none}
-.track:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
-.slide{flex:0 0 min(66vw,260px);scroll-snap-align:start}
-.slide img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 28px rgba(74,43,58,.16);background:#FFF8F1}
-.nav{position:absolute;top:calc(50% - 30px);width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:26px;line-height:1;box-shadow:0 4px 14px rgba(74,43,58,.2);cursor:pointer;display:none}
-.nav.prev{left:max(10px,calc(50vw - 560px))}.nav.next{right:max(10px,calc(50vw - 560px))}
-.nav:focus-visible{outline:3px solid var(--accent)}
-@media (hover:hover) and (min-width:720px){.nav{display:grid;place-items:center}}
-.hint{font-size:13px;color:var(--sub);padding:0 22px 30px}
-.phone{background:#FFF6F8;border:6px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;width:min(280px,78vw);margin:32px auto 0;line-height:0}
-.phone img{display:block;width:100%;height:auto}
-.band{background:var(--deep);color:#FCE8F0}
-.band .in{padding-top:30px;padding-bottom:30px}
-.band h2{color:#fff;font-size:20px;margin-bottom:14px}
-.band ol{margin:0;padding-left:20px;display:grid;gap:9px;font-size:15px}
-.band b{color:#fff}
-section .in{padding-top:40px;padding-bottom:40px}
-section h2{font-size:23px;line-height:1.35;margin-bottom:18px;letter-spacing:-.01em;text-wrap:balance}
-.feat{display:grid;gap:16px}
-.f{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
-.f .ic{width:44px;height:44px;border-radius:14px;background:var(--hero);display:grid;place-items:center;font-weight:900;color:var(--accent)}
-.f b{display:block;font-size:17px}
-.f span{color:var(--sub);font-size:15px}
-.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
-.shots figure{margin:0}
-.shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
-.shots figcaption{font-size:13px;color:var(--sub);margin-top:6px;text-align:center}
-.foot{background:#fff;color:#8B6A7A;border-top:1px solid var(--line);font-size:12.5px;line-height:1.75}
-.foot .in{padding-top:26px;padding-bottom:max(36px,env(safe-area-inset-bottom))}
-.foot a[href^="tel:"]{white-space:nowrap} /* 전화번호가 줄 중간에서 끊기지 않게 (2026-11-27) */
-.foot .links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:12px;font-weight:700;font-size:13.5px;color:var(--deep)}
+html{color-scheme:light;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-text-size-adjust:100%;word-break:keep-all;overflow-wrap:break-word}
+::selection{background:var(--pink);color:var(--deep)}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;color:var(--deep)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+section,article{scroll-margin-top:16px}
+
+/* 위 띠 */
+.site{background:var(--butter2)}
+.top{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px;color:var(--deep);text-decoration:none;letter-spacing:-.02em}
+.logo i{width:28px;height:28px;border-radius:9px;background:var(--pink);display:grid;place-items:center}
+.top nav{display:flex;gap:22px;font-size:14px;font-weight:700;color:var(--sub)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--accent)}
+.get{font-size:14px;font-weight:800;background:#fff;color:var(--deep);border-radius:12px;padding:9px 16px;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.chips{display:none}
+
+/* 스토어 버튼 */
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.store{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 18px 8px 14px;border-radius:14px;
+  background:var(--deep);color:#fff;text-decoration:none;line-height:1.2;font-size:12px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.store b{display:block;font-size:15.5px;font-weight:800}
+.store svg{flex:none}
+.store:hover{transform:translateY(-2px);box-shadow:var(--shadow-s)}
+.free{font-size:13px;color:var(--sub);margin-top:10px}
+
+/* 폰 틀·홈 위쪽 (PC 오른쪽에 붙는 폰) */
+.phone{width:280px;max-width:100%;aspect-ratio:9/18.6;border-radius:40px;background:#fff;border:9px solid var(--ink);
+  box-shadow:var(--shadow);overflow:hidden;position:relative;display:flex;flex-direction:column;font-size:12px;line-height:1.45}
+.phone .sb{display:flex;justify-content:space-between;padding:8px 18px 4px;font-size:11px;font-weight:700;color:var(--deep)}
+.phone .scr{flex:1;background:var(--bg);display:flex;flex-direction:column;min-height:0}
+.ph-title{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 8px;font-weight:900;font-size:14px;color:var(--deep)}
+.ph-title small{font-weight:600;font-size:11px;color:var(--sub)}
+.homehero{background:var(--hero);margin:0 10px;border-radius:22px;padding:14px 12px 12px;text-align:center;position:relative}
+.bubble{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px;color:var(--deep);box-shadow:var(--shadow-s)}
+.bubble .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.face{width:92px;height:92px;border-radius:50%;background:#fff;margin:10px auto 6px;display:grid;place-items:center;box-shadow:0 0 0 4px var(--pink2)}
+.face img{width:82%}
+.homehero .cap{font-size:11px;color:var(--sub)}
+.today{background:#fff;margin:10px;border-radius:18px;padding:10px 12px;box-shadow:var(--shadow-s)}
+.today b{font-size:11px;color:var(--sub);font-weight:700}
+.stops{display:flex;justify-content:space-between;align-items:flex-start;margin-top:8px;position:relative}
+.stops:before{content:"";position:absolute;left:12%;right:12%;top:11px;border-top:2px dotted var(--pink)}
+.stop{position:relative;text-align:center;font-size:11px;color:var(--sub);flex:1}
+.stop i{width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid var(--pink);display:block;margin:0 auto 4px}
+.stop.now i{background:var(--pink)}
+.stop strong{display:block;color:var(--deep);font-size:10.5px}
+
+/* 알림 카드 */
+.push{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#fff;border-radius:18px;padding:11px 13px;
+  box-shadow:var(--shadow-s);text-align:left;color:var(--ink);line-height:1.4}
+.push .ic{width:34px;height:34px;border-radius:10px;background:var(--pink);display:grid;place-items:center}
+.push .t{display:flex;justify-content:space-between;font-size:11.5px;color:#76596A}
+.push .m{font-size:15px;font-weight:800;color:var(--deep)}
+.push .s{font-size:13px;color:var(--sub)}
+.push .chip{display:inline-block;margin-top:6px;background:var(--soft);color:var(--accent);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800}
+.mapbox{position:relative;background:var(--map);border-radius:20px;overflow:hidden}
+.mapbox svg{display:block;width:100%;height:auto}
+.plus{display:inline-flex;align-items:center;font-family:var(--hand);font-weight:700;font-size:15px;line-height:1;background:var(--pink);color:#2B1D24;
+  border-radius:999px;padding:2px 8px 3px;transform:rotate(-6deg)}
+
+/* 첫 화면 */
+.hero{background:var(--butter2)}
+.hero .in{padding-block:8px 64px}
+.hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hgrid .txt{min-width:0}
+.hero h1{font-size:clamp(30px,3.9vw,48px);line-height:1.25;font-weight:900}
+.hero .lead{font-size:clamp(16px,1.6vw,19px);color:var(--sub);margin:18px 0 28px;max-width:28em}
+.hero .shot{position:relative;justify-self:center;width:min(350px,100%);margin:0}
+.hero .shot .card{border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(122,52,84,.22);border:8px solid #fff}
+.hero .shot .card img{width:100%;height:auto;display:block}
+.hero .shot .note{position:absolute;left:-28px;top:34%;max-width:230px}
+.hero .shot .note2{position:absolute;right:-34px;top:56%;max-width:210px}
+.shot-cap{font-size:12.5px;color:var(--sub);text-align:center;margin-top:12px}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr;gap:28px}.hero .shot .note{left:-8px}.hero .shot .note2{right:-6px}}
+
+/* 지도·발자국 */
+.mapsec{background:#fff;padding-block:84px}
+.mapsec h2{font-size:clamp(26px,3.2vw,40px);font-weight:900;line-height:1.28;max-width:18em}
+.mapsec .sub{font-size:17px;color:var(--sub);margin-top:12px;max-width:34em}
+.mgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:40px}
+.mcard{background:var(--bg);border-radius:28px;padding:22px;min-width:0}
+.mcard h3{font-size:20px;font-weight:900;margin:14px 0 6px}
+.mcard p{font-size:15px;color:var(--sub)}
+.big .stat{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;margin-top:-34px;position:relative;box-shadow:var(--shadow-s);max-width:360px;margin-left:auto;margin-right:auto}
+.big .stat .face{width:48px;height:48px;margin:0;box-shadow:0 0 0 3px var(--pink2)}
+.big .stat b{display:block;color:var(--deep);font-size:16px}
+.big .stat span{font-size:12.5px;color:var(--sub)}
+.big .btn{display:block;text-align:center;margin:12px auto 0;max-width:360px;border:2px solid #C2547E;border-radius:999px;padding:9px;font-weight:800;color:var(--deep);font-size:14.5px;background:#fff}
+.rcol{display:grid;gap:28px;min-width:0}
+.stops2{display:flex;align-items:center;gap:6px;margin-top:14px;background:#fff;border-radius:18px;padding:12px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
+.stops2 .pl{display:flex;flex-direction:column;align-items:center;min-width:58px}
+.stops2 .pl i{width:30px;height:30px;border-radius:50%;background:#fff;border:2.5px solid var(--pink);box-shadow:var(--shadow-s);margin-bottom:4px}
+.stops2 .pl b{color:var(--deep);font-size:13px}
+.stops2 .mv{color:var(--sub);font-weight:800;border-top:2px dashed var(--pink);padding-top:2px;flex:1;text-align:center;min-width:44px}
+.days{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.days span{flex:none;background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800;color:var(--deep);box-shadow:inset 0 0 0 1.5px var(--line)}
+.days span.lock{color:#9C7F8C}
+.days span.on{background:var(--deep);color:#fff;box-shadow:none}
+@media (max-width:900px){.mgrid{grid-template-columns:1fr}}
+
+/* 하루 따라가기 */
+.dayhead{background:#FFF0C7}
+.dayhead .wrap{padding-block:84px 8px;text-align:center}
+.dayhead h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;line-height:1.3}
+.dayhead p{color:var(--sub);margin-top:10px;font-size:16.5px}
+main{position:relative}
+.day{display:grid;grid-template-columns:1fr 300px;gap:72px;max-width:1120px;margin:0 auto;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.moments{min-width:0}
+.mo{min-height:78vh;display:flex;flex-direction:column;justify-content:center;padding-block:72px}
+.mo .time{font-size:clamp(46px,6vw,76px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--deep)}
+.mo .time small{font-size:.34em;letter-spacing:0;margin-left:10px;font-weight:800;color:var(--sub)}
+.mo h2{font-size:clamp(24px,2.8vw,34px);line-height:1.32;font-weight:900;margin:18px 0 12px}
+.mo > p:not(.time){font-size:17px;color:var(--sub);max-width:30em}
+.mo .push{max-width:400px;margin-top:26px}
+.mo .tag{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-size:13.5px;font-weight:800;color:var(--accent)}
+.mo .tag:before{content:"";width:18px;border-top:2px solid var(--accent)}
+.phonedock{position:absolute;top:0;bottom:0;right:max(20px,calc(50vw - 560px));width:290px;z-index:5;pointer-events:none}
+.phonedock .phone{position:sticky;top:calc(50vh - 300px);margin-top:72px;width:290px}
+.phonedock .homehero{transition:background-color .5s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:900px){.day{grid-template-columns:1fr;gap:0}.phonedock{display:none}.mo{min-height:0;padding-block:56px}}
+.band-morning{background:linear-gradient(#FFF0C7,#FFF6E2)}
+.band-noon{background:#FFF6F8}
+.band-evening{background:#FFE3EB}
+.band-night{background:var(--deep)}
+.band-night .mo .time,.band-night .mo h2{color:#fff}
+.band-night .mo > p:not(.time),.band-night .mo .time small{color:#E9C9D6}
+.band-night .mo .tag{color:var(--pink)}.band-night .mo .tag:before{border-color:var(--pink)}
+.band-weekend{background:var(--hero)}
+.band-month{background:#fff}
+.kakao{display:flex;gap:10px;align-items:flex-end;margin-top:16px;max-width:400px}
+.kakao .msg{background:#FEE500;color:#3B1E1E;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:15px;font-weight:700;margin-left:auto}
+.poke{display:flex;align-items:center;gap:14px;margin-top:24px;background:rgba(255,255,255,.08);border-radius:22px;padding:16px;max-width:400px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}
+.poke .face{width:64px;height:64px;margin:0;box-shadow:0 0 0 4px rgba(255,255,255,.2);animation:wob 2.6s cubic-bezier(.2,.8,.2,1) infinite}
+@keyframes wob{0%,62%,100%{transform:rotate(0)}66%{transform:rotate(-9deg)}72%{transform:rotate(7deg)}78%{transform:rotate(-4deg)}84%{transform:rotate(0)}}
+.poke b{display:block;color:#fff;font-size:20px}
+.poke span{color:#E9C9D6;font-size:13.5px}
+.pair{display:flex;align-items:center;margin-top:24px}
+.pair .face{margin:0;width:104px;height:104px}
+.pair .face + .face{margin-left:-20px}
+.pair .bubble{margin-left:16px}
+.report{display:grid;grid-template-columns:180px 1fr;gap:18px;align-items:center;margin-top:24px;max-width:520px;background:var(--bg);border-radius:24px;padding:14px}
+.report img{border-radius:16px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.report ul{list-style:none;margin:0;padding:0;font-size:14px;display:grid;gap:6px;color:var(--deep)}
+.report li span{color:var(--sub)}
+@media (max-width:520px){.report{grid-template-columns:1fr}}
+
+/* 약속 */
+.after{background:var(--deep);color:#FCE8F0;padding-block:90px}
+.after h2{color:#fff;font-size:clamp(26px,3.2vw,38px);font-weight:900;line-height:1.3;max-width:16em}
+.after .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+@media (max-width:860px){.after .cols{grid-template-columns:1fr 1fr}}
+.after .cols b{display:block;color:#fff;font-size:17px;margin-bottom:6px}
+.after .cols p{font-size:14.5px;color:#E9C9D6}
+.after .modes{margin-top:36px;font-size:15px;color:#E9C9D6}
+.after .modes strong{color:#fff}
+
+/* 요금 */
+.money{padding-block:84px;background:var(--bg)}
+.money .grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media (max-width:860px){.money .grid{grid-template-columns:1fr;gap:28px}}
+.money h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;line-height:1.3}
+.money p{color:var(--sub);font-size:16.5px;margin-top:12px}
+.money p a{color:var(--accent);font-weight:800}
+.cmp{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow-s)}
+.cmp th,.cmp td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+.cmp th{font-size:13px;color:var(--sub);font-weight:800;background:var(--soft)}
+.cmp td:nth-child(3){color:var(--deep);font-weight:700}
+.cmp tr:last-child td{border-bottom:0}
+
+/* 가이드 */
+.guide{background:#fff;padding-block:84px}
+.guide h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;line-height:1.3}
+.guide .sub{color:var(--sub);margin-top:10px;font-size:16.5px}
+.glist{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+@media (max-width:900px){.glist{grid-template-columns:1fr 1fr}}
+.glist a{display:block;background:var(--bg);border-radius:22px;padding:20px;text-decoration:none;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.glist a:hover{transform:translateY(-3px)}
+.glist small{font-size:12.5px;font-weight:800;color:var(--accent)}
+.glist b{display:block;font-size:17px;color:var(--deep);line-height:1.4;margin:6px 0}
+.glist span{font-size:14px;color:var(--sub)}
+.guide .more{margin-top:22px;font-weight:800;color:var(--accent)}
+
+/* 끝 */
+.close{text-align:center;padding-block:90px;background:var(--butter2)}
+.close h2{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.3}
+.close .stores{justify-content:center;margin-top:26px}
+.foot{background:#fff;color:#8B6A7A;border-top:1px solid var(--line);font-size:12.5px;line-height:1.8}
+.foot .wrap{padding-block:28px max(36px,env(safe-area-inset-bottom,0px))}
+.foot .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px;font-weight:700;font-size:13.5px;color:var(--deep)}
+.foot a[href^="tel:"]{white-space:nowrap}
+
+/* 아래 스토어 띠: 폰에서만 (마중길 모바일과 같은 모양) */
+.dock{display:none}
+
+/* ───── 폭 760px 이하: 모바일판 배치 ───── */
+@media (max-width:760px){
+  body{background:#fff}
+  section,article{scroll-margin-top:100px}
+  .site{position:sticky;top:0;z-index:20;background:rgba(255,240,199,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .top{padding-block:0;height:52px}
+  .top nav,.top .get{display:none}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{flex:none;font-size:13px;font-weight:800;color:var(--deep);background:#fff;border-radius:999px;padding:6px 12px;text-decoration:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+
+  .hero .in{padding-block:4px 36px}
+  .hgrid{gap:0}
+  .hgrid .txt{display:contents}
+  .hero h1{order:1;font-size:clamp(23px,6.6vw,27px);line-height:1.32;letter-spacing:-.035em;padding-top:10px}
+  .hero .lead{order:2;font-size:15px;margin:10px 0 16px}
+  .hero .lead .pc{display:none}
+  .hero .shot{order:3;width:100%}
+  .hero .shot .card{border-radius:24px;border-width:6px;box-shadow:0 18px 40px rgba(122,52,84,.2)}
+  .hero .shot .note{display:none}
+  .hero .shot .note2{right:-6px;top:38%;max-width:190px;padding:9px 11px;grid-template-columns:28px 1fr;gap:8px}
+  .hero .shot .note2 .ic{width:28px;height:28px}
+  .hero .shot .note2 .m{font-size:14px}
+  .shot-cap{font-size:12px;margin-top:10px}
+  .hero .stores{order:4;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .hero .store{justify-content:center;padding:8px 10px;min-height:50px}
+  .hero .free{order:5;text-align:center;font-size:12.5px}
+
+  .mapsec{padding-block:48px}
+  .mapsec h2{font-size:24px;line-height:1.32}
+  .mapsec .sub{font-size:15px;margin-top:8px}
+  .mgrid,.rcol{gap:16px}
+  .mgrid{margin-top:20px}
+  .mcard{border-radius:24px;padding:16px}
+  .mcard h3{font-size:18px;margin:14px 0 4px}
+  .mcard p{font-size:14.5px}
+  .mcard .mapbox{border-radius:18px}
+  .big .stat{gap:10px;padding:10px 12px;margin-top:-28px;max-width:none}
+  .big .stat .face{width:42px;height:42px}
+  .big .stat b{font-size:15px}
+  .big .stat span{font-size:12px}
+  .big .btn{max-width:none;font-size:14px;margin-top:10px}
+  .stops2{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:0;padding:12px 14px;margin-top:0}
+  .stops2 .pl{flex-direction:row;align-items:center;gap:10px;min-width:0;font-size:14px}
+  .stops2 .pl i{width:22px;height:22px;margin:0 2px;flex:none}
+  .stops2 .pl b{font-size:15px;flex:1}
+  .stops2 .mv{flex:none;border-top:0;border-left:2.5px dashed var(--pink);margin-left:12px;padding:6px 0 6px 20px;text-align:left;font-size:13px}
+  .days{justify-content:flex-end;margin-top:0}
+  .days .far{display:none}
+  .days span{padding:6px 10px;font-size:12.5px}
+
+  .dayhead .wrap{padding-block:48px 8px;text-align:left}
+  .dayhead h2{font-size:24px;line-height:1.32}
+  .dayhead p{font-size:15px;margin-top:8px}
+  .mo{padding-block:36px 40px}
+  .mo .time{font-size:44px}
+  .mo .time small{font-size:14px;margin-left:8px}
+  .mo h2{font-size:22px;line-height:1.35;margin:14px 0 8px}
+  .mo > p:not(.time){font-size:15px}
+  .mo .push{max-width:none;margin-top:18px}
+  .mo .tag{font-size:13px;margin-top:16px}
+  .band-morning{background:#FFF6E2}
+  .kakao{max-width:none;margin-top:12px}
+  .kakao .msg{font-size:14px;padding:9px 13px}
+  .poke{max-width:none;gap:12px;margin-top:18px;border-radius:20px;padding:14px}
+  .poke .face{width:56px;height:56px}
+  .poke b{font-size:18px}
+  .pair{flex-wrap:wrap;gap:10px;margin-top:18px}
+  .pair .face{width:84px;height:84px}
+  .pair .face + .face{margin-left:-28px}
+  .pair .bubble{margin-left:0}
+  .report{grid-template-columns:1fr;gap:12px;margin-top:18px;border-radius:22px;padding:12px}
+  .report img{border-radius:14px}
+
+  .after{padding-block:52px}
+  .after h2{font-size:24px}
+  .after .cols{grid-template-columns:1fr;gap:18px;margin-top:22px}
+  .after .cols b{font-size:16px;margin-bottom:2px}
+  .after .cols p{font-size:14px}
+  .after .modes{margin-top:22px;font-size:14px}
+  .money{padding-block:52px}
+  .money h2{font-size:24px}
+  .money p{font-size:15px;margin-top:10px}
+  .cmp{font-size:14px;border-radius:18px}
+  .cmp th,.cmp td{padding:10px 12px}
+  .cmp th{font-size:12.5px}
+  .guide{padding-block:52px}
+  .guide h2{font-size:24px}
+  .guide .sub{font-size:15px;margin-top:8px}
+  .glist{display:block;margin-top:18px;border-top:1px solid var(--line)}
+  .glist a{background:none;border-radius:0;padding:14px 0;border-bottom:1px solid var(--line)}
+  .glist a:hover{transform:none}
+  .glist small{font-size:12px}
+  .glist b{font-size:16px;margin:3px 0}
+  .glist span{font-size:13.5px}
+  .guide .more{margin-top:16px;font-size:15px}
+  .close{padding-block:52px 40px}
+  .close h2{font-size:24px}
+  .close .stores{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .close .store{justify-content:center;padding:8px 10px;min-height:50px}
+  .foot .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+
+  .dock{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;
+    padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+    box-shadow:0 -4px 18px rgba(122,52,84,.12)}
+  .dock a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;text-decoration:none;
+    background:var(--soft);color:var(--deep);font-weight:800;font-size:16px;line-height:1.2;min-width:0}
+  .dock a:first-child{background:var(--deep);color:#fff}
+  .dock a:active{transform:translateY(1px)}
+  .dock small{display:block;font-weight:500;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="in">
-    <p class="brand">반뼘</p>
-    <h1>‘어디야?’ 물어보지 않아도<br>서로의 하루를 ‘반뼘’ 가까이</h1>
-    <div class="lock" role="img" aria-label="잠금화면에 온 반뼘 알림 예시: 오전 9시 2분 태훈 회사 도착, 오후 1시 10분 태훈 회사 4시간째, 지금 태훈 퇴근 평소보다 2시간 늦게, 오늘도 고생했어 한마디 보낼까요">
-      <p class="clock">21:03</p><p class="date">화요일 저녁 · 예시 화면</p>
-      <div class="push old"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span>오전 9:02</span></div><p class="m">태훈 회사 도착</p></div></div>
-      <div class="push old"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span>오후 1:10</span></div><p class="m">태훈 회사 4시간째 · 점심은 근처에서</p></div></div>
-      <div class="push"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span>지금</span></div><p class="m">태훈 퇴근 (평소보다 2시간 늦게)</p><p class="s">오늘도 고생했어, 한마디 보낼까요?</p></div></div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="./"><i><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></i>반뼘</a>
+      <nav aria-label="사이트"><a href="#map">지도·발자국</a><a href="#day">하루 따라가기</a><a href="#money">요금</a><a href="#guide">가이드</a></nav>
+      <a class="get" href="#start">앱 받기</a>
     </div>
-    <div class="stores">
-      <a class="store" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom"><span class="si">▶</span><span>지금 받기<b>Google Play</b></span></a>
-      <a class="store" href="https://apps.apple.com/kr/app/id6839071311"><span class="si">●</span><span>지금 받기<b>App Store</b></span></a>
-    </div>
+    <nav class="chips" aria-label="사이트 바로 가기"><a href="#map">지도·발자국</a><a href="#day">하루 따라가기</a><a href="#money">요금</a><a href="#guide">가이드</a><a href="#promise">안심</a></nav>
   </div>
-  <div class="strip" aria-label="반뼘 화면 둘러보기">
-    <ul class="track" id="track" tabindex="0">
-      <li class="slide"><img src="img/s2-a.webp" width="540" height="960" alt="물어보지 않아도 지금 뭐 하는지 보여요 - 홈 화면"></li>
-      <li class="slide"><img src="img/s2-b.webp" width="540" height="960" alt="늦게 퇴근한 날, 먼저 &quot;고생했어&quot; - 잠금화면 알림"></li>
-      <li class="slide"><img src="img/s2-h.webp" width="540" height="960" alt="어디를 거쳐 어디에 오래 있었는지 - 하루 발자국" loading="lazy"></li>
-      <li class="slide"><img src="img/s2-c.webp" width="540" height="960" alt="한 달 동안 우리는 어땠을까? - 매달 둘만의 리포트" loading="lazy"></li>
-      <li class="slide"><img src="img/s2-d.webp" width="540" height="960" alt="이번 달 간 곳 10곳, 처음 간 곳은 0곳 - 위치 리포트" loading="lazy"></li>
-      <li class="slide"><img src="img/s2-e.webp" width="540" height="960" alt="얼마나 나눌지 둘이 같이 골라요 - 공유 모드" loading="lazy"></li>
-      <li class="slide"><img src="img/s2-f.webp" width="540" height="960" alt="멈추는 건 허락 없이 바로 - 위치 나누기 멈추기" loading="lazy"></li>
-      <li class="slide"><img src="img/s2-g.webp" width="540" height="960" alt="부먹? 찍먹? 둘 다 고르면 열려요 - 둘이 게임 결과" loading="lazy"></li>
-    </ul>
-    <button class="nav prev" type="button" aria-label="이전 화면" data-d="-1">‹</button>
-    <button class="nav next" type="button" aria-label="다음 화면" data-d="1">›</button>
-  </div>
-  <p class="hint">옆으로 넘겨 보세요 · 실제 앱 화면(예시 데이터)</p>
 </header>
 
-<div class="band">
-  <div class="in">
-    <h2>반뼘의 약속</h2>
-    <ol>
-      <li><b>둘 다 동의해야 연결돼요.</b> 몰래 켜는 방법은 없어요.</li>
-      <li><b>올릴 땐 둘이, 내릴 땐 혼자.</b> 허락 없이 바로 멈춰요.</li>
-      <li><b>나누는 동안엔 안드로이드는 알림창에 “위치 나누는 중”이, 아이폰은 화면 맨 위에 위치 표시</b>가 늘 떠 있어요.</li>
-      <li><b>오래 두지 않아요.</b> 하루 동선은 30일, 끄면 바로 지워요.</li>
-    </ol>
-  </div>
-</div>
-
-<main>
-<section>
-  <div class="in">
-    <h2>지도를 안 열어도 알 수 있게</h2>
-    <div class="feat">
-      <div class="f"><div class="ic">말</div><div><b>점 대신 말로</b><span>"회사 4시간째", "퇴근 (평소보다 2시간 늦게)"</span></div></div>
-      <div class="f"><div class="ic">톡</div><div><b>먼저 연락할 이유</b><span>퇴근하면 보낼 한마디를 챙겨 줘요. 누르면 메신저가 열려요</span></div></div>
-      <div class="f"><div class="ic">3</div><div><b>나눌 만큼은 둘이</b><span>완벽히 함께하기 · 이동할 때 알림 · 초보자</span></div></div>
-      <div class="f"><div class="ic">달</div><div><b>매달 둘만의 리포트</b><span>한 달 동안 둘이 보낸 시간을 카드로 정리해 줘요</span></div></div>
+<section class="hero">
+  <div class="wrap in">
+    <div class="hgrid">
+      <div class="txt">
+        <h1>‘어디야?’ 물어보지 않아도<br>서로의 하루를 ‘반뼘’ 가까이</h1>
+        <p class="lead"><span class="pc">연인이 지금 어디서 얼마나 있었는지, 오늘 어디를 다녀왔는지. </span>지도 위 발자국과 “회사 4시간째” 같은 한 줄로 연인의 하루가 보여요.</p>
+        <div class="stores" id="start">
+          <a class="store" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3.5v17c0 .4.4.6.7.4l14.6-8.5c.3-.2.3-.6 0-.8L4.7 3.1c-.3-.2-.7 0-.7.4z"/></svg><span>무료로 받기<b>Google Play</b></span></a>
+          <a class="store" href="https://apps.apple.com/kr/app/id6839071311"><svg width="20" height="22" viewBox="0 0 24 26" aria-hidden="true"><path fill="#fff" d="M19.6 13.8c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-4-1-2 0-3.9 1.2-5 3-2.1 3.7-.5 9.2 1.5 12.2 1 1.5 2.2 3.1 3.8 3 1.5-.1 2.1-1 4-1 1.8 0 2.4 1 4 1 1.6 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.3 1.7-3.4-.1 0-3.3-1.3-3.3-4.9zM16.6 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.5 1.8-.8.9-1.5 2.3-1.3 3.7 1.3.1 2.7-.7 3.6-1.7z"/></svg><span>무료로 받기<b>App Store</b></span></a>
+        </div>
+        <p class="free">앱은 무료 · 반뼘+는 7일 무료 · 아이폰과 안드로이드끼리도 같이 써요</p>
+      </div>
+      <figure class="shot">
+        <div class="card"><img src="img/footprint-day.webp" width="720" height="1100" alt="반뼘 앱의 '태훈의 하루 발자국' 화면. 지도 위에 집에서 회사까지 이동선과 40분, 아래에 회사 오전 9:00 → 집 오후 7:00 순서"></div>
+        <div class="push note" aria-hidden="true"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span class="num">오전 9:00</span></div><p class="m">태훈 회사 도착</p></div></div>
+        <div class="push note2" aria-hidden="true"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span class="num">오후 7:00</span></div><p class="m">태훈 집 도착</p></div></div>
+        <figcaption class="shot-cap">실제 앱 ‘하루 발자국’ 화면 · 이름과 장소는 예시예요</figcaption>
+      </figure>
     </div>
   </div>
 </section>
+
+<section class="mapsec" id="map">
+  <div class="wrap">
+    <h2>지도 한 번, 발자국 한 번이면<br>연인의 하루가 보여요</h2>
+    <p class="sub">지금 어디에 얼마나 있었는지는 지도 위 얼굴로, 오늘 어디를 다녀왔는지는 발자국으로. 점을 해석할 필요 없이 장소 이름과 시간으로 읽혀요.</p>
+    <div class="mgrid">
+      <div class="mcard big">
+        <div class="mapbox"><svg viewBox="0 0 520 300" role="img" aria-label="지도 위 태훈의 얼굴 핀과 회사 둘레"><rect width="520" height="300" fill="#FFF2F5"/><path d="M0 70h520M0 190h520M0 262h520M120 0v300M300 0v300M430 0v300" stroke="#fff" stroke-width="14"/><path d="M0 130 C120 110 220 160 520 120" stroke="#FFD7E3" stroke-width="26" fill="none"/><rect x="138" y="88" width="140" height="80" rx="12" fill="#FFF0C7"/><rect x="318" y="206" width="94" height="44" rx="10" fill="#FFE6EE"/><circle cx="300" cy="190" r="62" fill="#F7A8C0" fill-opacity=".25" stroke="#F7A8C0" stroke-width="2"/><circle cx="300" cy="190" r="30" fill="#fff" stroke="#C2547E" stroke-width="3"/><image href="img/rabbit-base.webp" x="276" y="166" width="48" height="48"/></svg></div>
+        <div class="stat"><div class="face"><img src="img/rabbit-base.webp" alt=""></div><div><b>태훈 · 회사 4시간째</b><span class="num">오전 9:00 도착 · 방금 확인</span></div></div>
+        <span class="btn">오늘 발자국 보기</span>
+        <h3>지금 어디서, 얼마나</h3>
+        <p>큰 지도에 연인의 얼굴이 떠 있고, 아래 한 줄로 “회사 4시간째”. 등록한 장소에 오고 가면 알림도 와요.</p>
+      </div>
+      <div class="rcol">
+        <div class="mcard">
+          <div class="stops2 num"><div class="pl"><i></i><b>회사</b><span>오전 9:00</span></div><span class="mv">→ 40분</span><div class="pl"><i></i><b>집</b><span>오후 7:00</span></div><span class="mv">→ 25분</span><div class="pl"><i></i><b>헬스장</b><span>오후 8:10</span></div></div>
+          <h3>오늘 하루를 순서대로</h3>
+          <p>머문 곳과 이동 시간이 차례로 이어지고, [다시 재생]을 누르면 지도 위에 하루가 다시 그려져요. 오늘 발자국은 무료예요.</p>
+        </div>
+        <div class="mcard">
+          <div class="days num" aria-label="날짜 띠 예시"><span class="lock far">12/3 🔒</span><span class="lock far">12/4 🔒</span><span class="lock">12/5 🔒</span><span class="lock">12/6 🔒</span><span>어제</span><span class="on">오늘</span></div>
+          <h3>지난 30일도 다시 <span class="plus">plus</span></h3>
+          <p>“어제 어디 갔었지?”가 궁금할 땐 날짜만 넘기면 돼요. 지난 30일 발자국은 반뼘+로 열려요(7일 무료).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dayhead" id="day"><div class="wrap"><h2>태훈의 하루를 따라가 볼까요</h2><p>아침 출근부터 주말 데이트, 한 달 끝 리포트까지 반뼘이 알려 주는 순간들이에요.</p></div></section>
+<main>
+<!-- PC에서 오른쪽에 붙어 있는 폰: 각 시각의 홈 화면으로 바뀜 -->
+<div class="phonedock" aria-hidden="true">
+  <div class="phone">
+    <div class="sb num"><span id="dclock">7:57</span><span>100</span></div>
+    <div class="scr">
+      <div class="ph-title">반뼘 <small>나 ♥ 태훈</small></div>
+      <div class="homehero" id="dhero">
+        <span class="bubble"><i class="dot"></i><span id="dbub">회사 도착</span></span>
+        <div class="face" id="dface"><img src="img/rabbit-base.webp" alt=""></div>
+        <p class="cap num" id="dcap">태훈 · 오전 7:57 도착 · 방금 확인</p>
+      </div>
+      <div class="today"><b>태훈의 오늘</b><div class="stops num"><div class="stop"><i></i><strong>집</strong>~7:38</div><div class="stop"><i></i><strong>이동</strong>→ 19분</div><div class="stop now"><i></i><strong>회사</strong>7:57~</div></div></div>
+      <div class="mapbox" style="margin:0 10px 10px;flex:1"><svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice"><rect width="240" height="120" fill="#FFF2F5"/><path d="M0 40h240M0 88h240M70 0v120M168 0v120" stroke="#fff" stroke-width="9"/><rect x="82" y="52" width="72" height="26" rx="6" fill="#FFF0C7"/><circle cx="168" cy="40" r="9" fill="#fff" stroke="#C2547E" stroke-width="3"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<div class="band-morning"><div class="day"><div class="moments">
+  <article class="mo" id="t1" data-bubble="회사 도착" data-face="rabbit-base" data-cap="태훈 · 오전 7:57 도착 · 방금 확인" data-bg="#FFF0C7" data-clock="7:57">
+    <p class="time num">7:57<small>오전 · 화요일</small></p>
+    <h2>출근길을 묻지 않아도<br>“회사 도착”이 먼저 와요</h2>
+    <p>집, 회사처럼 등록한 장소에 오고 가면 한 줄로 알려 줘요. 지도를 열어 점을 해석할 필요가 없어요.</p>
+    <div class="push"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span class="num">오전 7:57</span></div><p class="m">태훈 회사 도착</p></div></div>
+    <span class="tag">점 대신 말로 · 도착 알림</span>
+  </article>
+</div><div aria-hidden="true"></div></div></div>
+<div class="band-noon"><div class="day"><div class="moments">
+  <article class="mo" id="t2" data-bubble="회사에서 5시간째" data-face="rabbit-base" data-cap="태훈 · 오전 7:57부터 · 방금 확인" data-bg="#FFE6EE" data-clock="13:10">
+    <p class="time num">1:10<small>오후</small></p>
+    <h2>바쁜 날도<br>“회사 5시간째”면 충분해요</h2>
+    <p>답장이 늦어도 홈 화면 한 줄이면 어디서 얼마나 있었는지 보여요. 서운함 대신 “오늘 바쁘구나”가 먼저 떠올라요.</p>
+    <span class="tag">홈 화면 · 머문 시간</span>
+  </article>
+</div><div aria-hidden="true"></div></div></div>
+<div class="band-evening"><div class="day"><div class="moments">
+  <article class="mo" id="t3" data-bubble="퇴근 · 평소보다 2시간 늦게" data-face="rabbit-sulky" data-cap="태훈 · 오후 8:41 출발 · 방금 확인" data-bg="#F7C6D6" data-clock="20:41">
+    <p class="time num">8:41<small>오후</small></p>
+    <h2>평소보다 늦은 날,<br>먼저 “고생했어”</h2>
+    <p>반뼘은 태훈의 평소 퇴근 시간을 기억해요. 많이 늦어진 날엔 그 차이를 같이 알려 주고, 보낼 한마디를 챙겨 줘요. 누르면 카카오톡이 열려요.</p>
+    <div class="push"><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4A2B3A" d="M12 21s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7.5 2.8C19.5 16.4 12 21 12 21z"/></svg></div><div><div class="t"><span>반뼘</span><span>지금</span></div><p class="m">태훈 퇴근 (평소보다 2시간 늦게)</p><p class="s">오늘도 고생했어, 한마디 보낼까요?</p><span class="chip">“오늘 고생 많았어” 보내기</span></div></div>
+    <div class="kakao"><span class="msg">오늘 고생 많았어 🫶 조심히 와</span></div>
+    <span class="tag">평소와 비교 <span class="plus">plus</span> · 먼저 연락할 이유</span>
+  </article>
+</div><div aria-hidden="true"></div></div></div>
+<div class="band-night"><div class="day"><div class="moments">
+  <article class="mo" id="t4" data-bubble="집에서 1시간째" data-face="rabbit-happy" data-cap="태훈 · 오후 10:12 도착 · 방금 확인" data-bg="#E7B3C6" data-clock="23:20">
+    <p class="time num">11:20<small>밤</small></p>
+    <h2>자기 전에 생각나면<br>얼굴을 톡, 콕</h2>
+    <p>연인의 얼굴을 누르면 콕이 가요. 길게 누를수록 쿡, 꾸우욱. 밤 11시부터 아침 7시까지는 소리 없이 쌓였다가 아침에 보여요.</p>
+    <div class="poke"><div class="face"><img src="img/rabbit-happy.webp" alt=""></div><div><b class="num">콕! ×3</b><span>자고 있을 시간이라 조용히 보냈어요</span></div></div>
+    <span class="tag">찌르기 · 무료</span>
+  </article>
+</div><div aria-hidden="true"></div></div></div>
+<div class="band-weekend"><div class="day"><div class="moments">
+  <article class="mo" id="t5" data-bubble="카페에서 같이 1시간째" data-face="pair" data-cap="오후 2:10부터 같이" data-bg="#FFD3E0" data-clock="14:10">
+    <p class="time num">2:10<small>오후 · 토요일</small></p>
+    <h2>만나면 홈이<br>둘의 장면으로</h2>
+    <p>둘이 70m 안에 함께 있으면 두 얼굴이 붙고 하트가 떠요. 데이트한 시간은 리포트에 “같이 보낸 시간”으로 쌓여요.</p>
+    <div class="pair"><div class="face"><img src="img/dog-happy.webp" alt=""></div><div class="face"><img src="img/rabbit-happy.webp" alt=""></div><span class="bubble"><i class="dot"></i>카페에서 같이 1시간째</span></div>
+    <span class="tag">같이 있을 때 홈 · 무료</span>
+  </article>
+</div><div aria-hidden="true"></div></div></div>
+<div class="band-month"><div class="day"><div class="moments">
+  <article class="mo" id="t7" data-bubble="회사에서 2시간째" data-face="rabbit-happy" data-cap="12월 1일 · 리포트가 도착했어요" data-bg="#FFE6EE" data-clock="9:00">
+    <p class="time num">1일<small>매달</small></p>
+    <h2>한 달이 끝나면<br>둘만의 리포트</h2>
+    <p>같이 보낸 시간, 처음 같이 가 본 곳, 우리가 가장 엇갈리는 순간까지. 연결하고 7일 뒤엔 첫 주 맛보기가 먼저 와요.</p>
+    <div class="report"><img src="img/report-cover.webp" alt="강아지와 토끼가 둘만의 방 문을 여는 리포트 표지 그림" loading="lazy">
+      <ul class="num"><li>같이 보낸 시간 <span>41시간</span></li><li>처음 같이 가 본 곳 <span>3곳</span></li><li>가장 엇갈리는 건? <span>퇴근 시간</span></li></ul></div>
+    <span class="tag">매달 리포트 · 앞 3장 무료</span>
+  </article>
+</div><div aria-hidden="true"></div></div></div>
 </main>
 
+<section class="after" id="promise">
+  <div class="wrap">
+    <h2>이 모든 건 둘이 고른 만큼만</h2>
+    <div class="cols">
+      <div><b>둘 다 동의해야 연결</b><p>초대 코드를 받은 사람이 직접 넣어야 시작돼요. 몰래 켜는 방법은 없어요.</p></div>
+      <div><b>올릴 땐 둘이, 내릴 땐 혼자</b><p>멈추는 건 허락 없이 바로예요.</p></div>
+      <div><b>나누는 동안엔 늘 표시</b><p>안드로이드는 알림창에 “위치 나누는 중”, 아이폰은 화면 맨 위 위치 표시가 떠 있어요.</p></div>
+      <div><b>오래 두지 않아요</b><p>하루 동선은 30일만 두고, 상대가 내 위치를 보면 ‘위치 나누기 내역’에 남아요.</p></div>
+    </div>
+    <p class="modes">나눌 만큼은 세 가지 중에서 같이 골라요 · <strong>완벽히 함께하기</strong> · <strong>이동할 때 알림</strong> · <strong>초보자</strong></p>
+  </div>
+</section>
+
+<section class="money" id="money">
+  <div class="wrap grid">
+    <div>
+      <h2>오늘부터 무료로,<br>더 보고 싶을 땐 반뼘+</h2>
+      <p class="num">반뼘+는 월 9,900원 · 연 79,000원이고, 처음 7일은 무료예요(커플당 한 번). 한 명이 열면 둘 다 열려요.</p>
+      <p><a href="pricing.html">요금·환불 안내 보기</a></p>
+    </div>
+    <table class="cmp num">
+      <thead><tr><th>이 장면에서</th><th>무료</th><th>반뼘+</th></tr></thead>
+      <tbody>
+        <tr><td>도착·머문 시간</td><td>열림</td><td>열림</td></tr>
+        <tr><td>“평소보다 2시간 늦게”</td><td>잠김</td><td>열림</td></tr>
+        <tr><td>콕 · 같이 있을 때</td><td>열림</td><td>열림</td></tr>
+        <tr><td>하루 발자국</td><td>오늘</td><td>지난 30일</td></tr>
+        <tr><td>장소</td><td>3곳</td><td>20곳</td></tr>
+        <tr><td>매달 리포트</td><td>앞 3장</td><td>전부</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="guide" id="guide">
+  <div class="wrap">
+    <h2>반뼘 가이드</h2>
+    <p class="sub">위치 공유 앱을 고를 때, 처음 켤 때 많이 묻는 것을 한 쪽씩 정리했어요.</p>
+    <div class="glist">
+      <a href="guide/couple-location-app.html"><small>고르기</small><b>커플 위치공유 어플, 고를 때 볼 5가지</b><span>둘 다 동의하는지, 혼자 멈출 수 있는지, 무료 범위까지</span></a>
+      <a href="guide/free-location-sharing.html"><small>무료</small><b>무료 위치 공유, 반뼘에선 어디까지 무료일까</b><span>지금 상태·오늘 발자국·콕은 무료, 지난 30일은 반뼘+</span></a>
+      <a href="guide/iphone-android.html"><small>연결</small><b>아이폰과 갤럭시, 서로 다른 폰이어도 같이 쓰기</b><span>초대 코드 하나로 연결하는 3단계</span></a>
+      <a href="guide/always-allow.html"><small>처음 켤 때</small><b>위치 ‘항상 허용’은 왜 필요할까</b><span>앱을 닫아도 하루가 이어지게, 폰마다 켜는 법</span></a>
+      <a href="guide/worries.html"><small>안심</small><b>위치 공유가 걱정될 때 묻는 7가지</b><span>몰래 켜기, 배터리, 기록 보관, 헤어진 뒤</span></a>
+      <a href="guide/shift-work.html"><small>이럴 때</small><b>야근·교대근무 연인, 퇴근 시간이 매번 다를 때</b><span>기다리다 서운해지는 저녁을 줄이는 법</span></a>
+      <a href="guide/plus-price.html"><small>요금</small><b>반뼘+ 가격과 7일 무료 체험 정리</b><span>월 9,900원·연 79,000원, 한 명만 결제해도 둘 다</span></a>
+    </div>
+    <p class="more"><a href="guide/">가이드 전체 보기</a> · <a href="https://blog.naver.com/banppyeom">반뼘 공식 블로그</a></p>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>내일 아침 7:57,<br>“회사 도착”을 받아 보세요</h2>
+    <div class="stores">
+      <a class="store" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 3.5v17c0 .4.4.6.7.4l14.6-8.5c.3-.2.3-.6 0-.8L4.7 3.1c-.3-.2-.7 0-.7.4z"/></svg><span>무료로 받기<b>Google Play</b></span></a>
+      <a class="store" href="https://apps.apple.com/kr/app/id6839071311"><svg width="20" height="22" viewBox="0 0 24 26" aria-hidden="true"><path fill="#fff" d="M19.6 13.8c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-4-1-2 0-3.9 1.2-5 3-2.1 3.7-.5 9.2 1.5 12.2 1 1.5 2.2 3.1 3.8 3 1.5-.1 2.1-1 4-1 1.8 0 2.4 1 4 1 1.6 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.3 1.7-3.4-.1 0-3.3-1.3-3.3-4.9zM16.6 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.5 1.8-.8.9-1.5 2.3-1.3 3.7 1.3.1 2.7-.7 3.6-1.7z"/></svg><span>무료로 받기<b>App Store</b></span></a>
+    </div>
+  </div>
+</section>
+
 <footer class="foot" id="support">
-  <div class="in">
-    <div class="links"><a href="terms.html">이용약관</a><a href="location-terms.html">위치기반서비스 이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="pricing.html">요금·환불 안내</a><a href="delete-account.html">계정 삭제</a><a href="https://blog.naver.com/banppyeom">공식 블로그</a></div>
+  <div class="wrap">
+    <div class="links"><a href="terms.html">이용약관</a><a href="location-terms.html">위치기반서비스 이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="pricing.html">요금·환불 안내</a><a href="delete-account.html">계정 삭제</a><a href="guide/">반뼘 가이드</a><a href="https://blog.naver.com/banppyeom">공식 블로그</a></div>
     상호 판타레이 · 대표 옥기영 · 서울특별시 강남구 테헤란로70길 12, 402-C33호 · 전화 <a href="tel:07080278850">070-8027-8850</a><br>
     사업자등록번호 342-02-03467 · 통신판매업 신고번호 제2026-서울강남-06697호 · 위치기반서비스사업 신고번호 제2002호<br>
-    문의 <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a>
+    문의 <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a> · 화면 속 이름과 장소는 예시예요
   </div>
 </footer>
+
+<!-- 폰에서만: 화면 아래 늘 떠 있는 스토어 두 버튼 -->
+<nav class="dock" aria-label="반뼘 앱 받기">
+  <a data-os="android" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3.5v17c0 .4.4.6.7.4l14.6-8.5c.3-.2.3-.6 0-.8L4.7 3.1c-.3-.2-.7 0-.7.4z"/></svg><span>Google Play<small>무료로 받기</small></span></a>
+  <a data-os="ios" href="https://apps.apple.com/kr/app/id6839071311"><svg width="17" height="18" viewBox="0 0 24 26" aria-hidden="true"><path fill="currentColor" d="M19.6 13.8c0-3 2.5-4.5 2.6-4.6-1.4-2.1-3.6-2.4-4.4-2.4-1.9-.2-3.6 1.1-4.6 1.1-.9 0-2.4-1.1-4-1-2 0-3.9 1.2-5 3-2.1 3.7-.5 9.2 1.5 12.2 1 1.5 2.2 3.1 3.8 3 1.5-.1 2.1-1 4-1 1.8 0 2.4 1 4 1 1.6 0 2.7-1.5 3.7-3 1.2-1.7 1.6-3.3 1.7-3.4-.1 0-3.3-1.3-3.3-4.9zM16.6 4.8c.8-1 1.4-2.4 1.2-3.8-1.2.1-2.7.8-3.5 1.8-.8.9-1.5 2.3-1.3 3.7 1.3.1 2.7-.7 3.6-1.7z"/></svg><span>App Store<small>무료로 받기</small></span></a>
+</nav>
+
 <script>
-// 화면 줄: 화살표로 한 장씩 넘기기 (PC). 폰은 손가락으로 밀기
-(function(){var t=document.getElementById('track');if(!t)return;
-document.querySelectorAll('.nav').forEach(function(b){b.addEventListener('click',function(){
-var w=t.querySelector('.slide').getBoundingClientRect().width+14;t.scrollBy({left:w*Number(b.dataset.d),behavior:'smooth'});});});})();
+// 아이폰·아이패드에서는 아래 띠의 App Store를 앞(진한 칸)에
+(function(){var d=document.querySelector('.dock');if(d&&/iPhone|iPad|iPod/.test(navigator.userAgent))d.insertBefore(d.querySelector('[data-os=ios]'),d.firstChild);})();
+// PC: 화면 가운데에 온 시각에 맞춰 오른쪽 폰 홈을 바꿈
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var bub=document.getElementById('dbub'),cap=document.getElementById('dcap'),face=document.getElementById('dface'),hero=document.getElementById('dhero'),clk=document.getElementById('dclock');
+  function show(m){
+    bub.textContent=m.dataset.bubble;cap.textContent=m.dataset.cap;hero.style.backgroundColor=m.dataset.bg;clk.textContent=m.dataset.clock||'';
+    if(m.dataset.face==='pair'){face.innerHTML='<img src="img/dog-happy.webp" alt="" style="width:62%;margin-right:-14%"><img src="img/rabbit-happy.webp" alt="" style="width:62%">';face.style.display='flex';face.style.alignItems='center';face.style.justifyContent='center';}
+    else{face.style.display='';face.innerHTML='<img src="img/'+m.dataset.face+'.webp" alt="">';}
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(e.target);});},{rootMargin:'-45% 0px -45% 0px'});
+  [].forEach.call(document.querySelectorAll('.mo'),function(m){io.observe(m);});
+})();
 </script>
 </body>
 </html>

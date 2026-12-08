@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://banppyeom.co.kr/</loc><lastmod>2026-12-02</lastmod><priority>1.0</priority></url>
+  <url><loc>https://banppyeom.co.kr/</loc><lastmod>2026-12-08</lastmod><priority>1.0</priority></url>
   <url><loc>https://banppyeom.co.kr/pricing.html</loc><lastmod>2026-12-02</lastmod><priority>0.6</priority></url>
   <url><loc>https://banppyeom.co.kr/terms.html</loc><lastmod>2026-12-02</lastmod><priority>0.3</priority></url>
   <url><loc>https://banppyeom.co.kr/location-terms.html</loc><lastmod>2026-12-02</lastmod><priority>0.3</priority></url>
   <url><loc>https://banppyeom.co.kr/privacy.html</loc><lastmod>2026-12-02</lastmod><priority>0.3</priority></url>
   <url><loc>https://banppyeom.co.kr/delete-account.html</loc><lastmod>2026-12-02</lastmod><priority>0.2</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/couple-location-app.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/free-location-sharing.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/iphone-android.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/always-allow.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/worries.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/shift-work.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
+  <url><loc>https://banppyeom.co.kr/guide/plus-price.html</loc><lastmod>2026-12-08</lastmod><priority>0.6</priority></url>
 </urlset>
