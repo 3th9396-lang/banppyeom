@@ -13,8 +13,6 @@
 <link rel="stylesheet" href="invite.css">
 </head>
 <body>
-<!-- 초대 소개 페이지 (기준 8절 '초대 링크 웹 페이지' A안 '초대장 먼저', 2026-12-03 사용자 결정)
-     안드로이드·아이폰 모두 저절로 앱으로 넘기지 않는다: 늘 소개 먼저 + [반뼘 앱에서 열기] 버튼 + 아래에 늘 떠 있는 스토어 버튼 -->
 <main>
 <header>
   <a class="brand" href="../index.html">반뼘</a>
@@ -22,24 +20,19 @@
   <p class="lead" id="lead">둘이 고른 만큼만 하루를 나누는 커플 앱이에요. 아래 버튼으로 설치하면 받은 코드를 복사해 뒀어요. 반뼘을 열고 코드 칸에 붙여 넣어 주세요.</p>
 </header>
 
-<!-- 코드가 맞을 때 -->
 <div class="ticket" id="ok" hidden>
   <p class="hand">연인이 보낸 코드 ♡</p>
   <div class="row"><p class="code" id="code" data-code></p><button class="copy" id="copy" type="button" data-copy>코드 복사</button></div>
   <p class="done" id="copied" aria-live="polite"></p>
   <p class="note"><b>48시간</b> 안에 연결해 주세요. 지나면 연인에게 새 코드를 받아야 해요</p>
-  <!-- 휴대폰: 이미 앱이 있으면 여기로 (안드로이드 intent, 아이폰 banppyeom://) -->
   <a class="open" id="openApp" href="#" hidden>이미 반뼘이 있으면 반뼘 앱에서 열기</a>
-  <!-- PC 등: 앱을 열 수 없어서 넣는 곳만 알림 -->
   <p class="note" id="pcNote" hidden>휴대폰에서 반뼘 앱을 열고 <b>커플 연결</b> 화면의 <b>연인에게 코드를 받았어요</b>에 넣어 주세요</p>
 </div>
 
-<!-- 코드 없이 열렸을 때 (카카오 채널 안내 ?from=kakao&m=1 등) -->
 <div class="ticket" id="none" hidden>
   <p class="plain">연인에게 받은 코드는 앱에서 넣어요</p>
 </div>
 
-<!-- 코드가 틀릴 때 -->
 <div class="ticket" id="bad" hidden>
   <p class="bad-title">코드가 올바르지 않아요</p>
   <p class="note">받은 초대 글의 링크를 다시 눌러 주세요. 안 되면 연인에게 새 코드를 받아 주세요.</p>
@@ -72,23 +65,17 @@
 <footer>반뼘 · 판타레이 · <a href="../index.html">banppyeom.co.kr</a> · 만 18세 이상 · <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a></footer>
 </main>
 
-<!-- 아래에 늘 떠 있는 스토어 띠: 그 폰의 스토어가 진하게, PC는 둘 다 테두리 -->
 <div class="bar" role="region" aria-label="반뼘 받기"><div class="in">
 <div class="btns" id="btns"><a class="store" id="toAppStore" href="https://apps.apple.com/kr/app/id6839071311"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6a4.6 4.6 0 0 0-3.6-1.9c-1.5-.2-3 .9-3.7.9-.8 0-2-.9-3.2-.9A4.9 4.9 0 0 0 3.8 9.6c-1.8 3-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8 2.2-1.2 3-2.4a10 10 0 0 0 1.4-2.8 4.2 4.2 0 0 1-2.6-4.4zM14 5.4A4.3 4.3 0 0 0 15 2.2a4.5 4.5 0 0 0-2.9 1.5 4.2 4.2 0 0 0-1 3.1 3.7 3.7 0 0 0 2.9-1.4z"/></svg>App Store</a><a class="store" id="toPlay" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.6c-.3.2-.5.6-.5 1.1v16.6c0 .5.2.9.5 1.1l9.4-9.4zM14.5 13.1l2.6 2.6-11 6.3 8.4-8.9zM17.1 8.3l-2.6 2.6-8.4-8.9zM18.4 9.1l2.8 1.6c.8.5.8 1.6 0 2.1l-2.8 1.6-2.9-2.6z"/></svg>Google Play</a></div>
 <p class="hint" id="hint" hidden>받은 코드 <button type="button" id="hintCode" data-code></button> · <span id="hintSay">누르면 복사해 둬요</span></p>
 </div></div>
 
 <script>
-// 초대 링크 https://banppyeom.co.kr/invite/?c=코드 (앱 src/features/couple/inviteMessage.ts가 만든다)
-// 카카오 채널 안내 ① https://banppyeom.co.kr/invite/?from=kakao&m=1 (코드 없음, 기준 39절)
-// 시험: src/features/couple/__tests__/inviteWebPage.test.ts(주소·코드 읽기), inviteWebPage.dom.test.ts(화면·복사·수집)
 var PACKAGE = 'com.pantarei.banppyeom';
 var APP_STORE_ID = '6839071311';
 var APP_STORE = 'https://apps.apple.com/kr/app/id' + APP_STORE_ID;
-// 방문 수집을 보낼 곳 (기준 36절 '초대 웹 방문'). 비어 있으면 아무것도 보내지 않는다 — 리드가 함수 주소만 넣는다
 var INVITE_LOG_URL = 'https://ddmuhvsipupgcbidaxas.supabase.co/functions/v1/invite-visit';
 
-// 코드: 영문 대문자·숫자 6자리만 (앱 초대 코드와 같은 꼴). 아니면 null
 function parseCode(search) {
   var m = /[?&]c=([^&#]*)/.exec(search || '');
   var c = m ? m[1] : '';
@@ -96,12 +83,10 @@ function parseCode(search) {
   return /^[A-Z0-9]{6}$/.test(c) ? c : null;
 }
 
-// 주소에 c= 가 있는지 (틀린 코드와 코드 없음을 가른다)
 function hasCodeParam(search) {
   return /[?&]c=/.test(search || '');
 }
 
-// 어디서 왔는지: from(영문 소문자·숫자·_ 20자까지)·m(숫자 2자리까지)만, 아니면 null
 function parseFrom(search) {
   var f = /[?&]from=([^&#]*)/.exec(search || ''), m = /[?&]m=([^&#]*)/.exec(search || '');
   return {
@@ -110,35 +95,29 @@ function parseFrom(search) {
   };
 }
 
-// Play 주소: 코드가 있으면 설치 리퍼러(invite=코드)를 붙인다 (설치 뒤 코드 자동 채우기는 앱 쪽 일)
 function playUrl(code) {
   return 'https://play.google.com/store/apps/details?id=' + PACKAGE + (code ? '&referrer=' + encodeURIComponent('invite=' + code) : '');
 }
 
-// 안드로이드 앱 열기: banppyeom://accept/코드 로 열고, 앱이 없으면 Play 스토어로
 function intentUrl(code) {
   return 'intent://accept/' + code + '#Intent;scheme=banppyeom;package=' + PACKAGE +
     ';S.browser_fallback_url=' + encodeURIComponent(playUrl(code)) + ';end';
 }
 
-// 아이폰 앱 열기: 앱 딥링크 그대로 (앱 src/app/_layout의 초대 받기 열기와 같은 주소)
 function appUrl(code) {
   return 'banppyeom://accept/' + code;
 }
 
-// 아이폰·아이패드 (아이패드 사파리는 맥처럼 보이지만 터치가 있다)
 function isIos(ua, touchPoints) {
   return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touchPoints > 1);
 }
 
-// 방문 수집에 싣는 것: 사건 이름·누른 버튼·from·m·코드 있음 여부만 (IP·기기 원문·코드 값은 싣지 않는다)
 function logBody(event, props) {
   var b = { event: event, from: props.from || null, m: props.m || null, has_code: !!props.has_code };
   if (props.button) b.button = props.button;
   return b;
 }
 
-// 숨은 칸에 코드를 넣고 골라서 복사. 됐으면 true
 function copyBySelect(code) {
   var t = document.createElement('textarea');
   t.value = code; t.setAttribute('readonly', '');
@@ -147,7 +126,7 @@ function copyBySelect(code) {
   var ok = false;
   try {
     t.select();
-    t.setSelectionRange(0, code.length); // 아이폰은 select()만으로 안 골라질 때가 있다
+    t.setSelectionRange(0, code.length);
     ok = !!document.execCommand('copy');
   } catch (e) { ok = false; }
   document.body.removeChild(t);
@@ -168,11 +147,10 @@ if (typeof document !== 'undefined') {
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(INVITE_LOG_URL, new Blob([body], { type: 'text/plain' }))) return;
       if (typeof fetch === 'function') fetch(INVITE_LOG_URL, { method: 'POST', body: body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function () {});
-    } catch (e) { /* 수집이 안 돼도 페이지는 그대로 */ }
+    } catch (e) {  }
   };
   track('invite_web_viewed');
 
-  // 이 폰의 스토어를 진하게, 앞으로 (PC는 둘 다 테두리)
   var a = $('toAppStore'), g = $('toPlay');
   a.href = APP_STORE; g.href = playUrl(code);
   if (ios) a.classList.add('main');
@@ -182,9 +160,6 @@ if (typeof document !== 'undefined') {
     $('copied').textContent = ok ? '복사해 뒀어요 · 붙여 넣어 주세요' : '코드를 길게 눌러 복사해 주세요';
     $('hintSay').textContent = ok ? '복사해 뒀어요 · 붙여 넣어 주세요' : '코드를 길게 눌러 복사해 주세요';
   };
-  // 1) 누른 처리 안에서 바로(동기로) 숨은 칸을 골라 복사: 카카오톡 안 브라우저 등 clipboard가 막힌 곳도 된다
-  //    (clipboard 실패 뒤에 부르면 사용자 동작이 지나서 막힌다 → 이 순서)
-  // 2) 안 되면 clipboard API, 3) 그것도 안 되면 길게 눌러 복사 안내
   var copyCode = function () {
     if (copyBySelect(code)) return copied(true);
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -200,7 +175,6 @@ if (typeof document !== 'undefined') {
     var onCopy = function () { track('invite_web_tapped', { button: 'copy' }); copyCode(); };
     $('copy').addEventListener('click', onCopy);
     $('hintCode').addEventListener('click', onCopy);
-    // 스토어 버튼: 넘어가기 전에 코드를 먼저 복사 (설치 뒤 앱 코드 칸에 붙여 넣게)
     a.addEventListener('click', function () { track('invite_web_tapped', { button: 'app_store' }); if (copyBySelect(code)) copied(true); });
     g.addEventListener('click', function () { track('invite_web_tapped', { button: 'google_play' }); if (copyBySelect(code)) copied(true); });
     if (android || ios) {
@@ -218,7 +192,6 @@ if (typeof document !== 'undefined') {
       $('bad').hidden = false;
       $('title').textContent = '초대 링크를 열지 못했어요';
     } else {
-      // 코드 없이 열림 (카카오 채널 안내 등): 받은 코드는 앱에서 넣는다
       $('none').hidden = false;
       $('title').textContent = '연인과 둘이 쓰는 반뼘';
     }

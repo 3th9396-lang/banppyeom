@@ -1,4 +1,3 @@
-/* 반뼘 가이드 글 쪽 공통 (2026-12-08, 마케팅 담당). 첫 화면(index.html)과 같은 색·글꼴 */
 :root{--bg:#FFF6F8;--soft:#FFEAF0;--hero:#FFE6EE;--pink:#F7A8C0;--ink:#2E1F27;--deep:#4A2B3A;--sub:#7A5466;--line:#F3D3DF;--accent:#A23D64;--butter2:#FFF0C7;
   --shadow-s:0 6px 16px rgba(122,52,84,.12);--sans:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
 *{box-sizing:border-box}
