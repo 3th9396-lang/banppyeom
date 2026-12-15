@@ -21,8 +21,8 @@
 <main>
 <header>
   <a class="brand" href="../index.html">반뼘</a>
-  <h1>반뼘 앱에서 이어서 해 주세요</h1>
-  <p class="meta">반뼘을 열고 <b>커플 연결</b> 화면에서 새 코드를 만들거나, 연인에게 받은 코드를 넣으면 돼요.</p>
+  <h1 id="title">반뼘 앱에서 이어서 해 주세요</h1>
+  <p class="meta" id="lead">반뼘을 열고 <b>커플 연결</b> 화면에서 새 코드를 만들거나, 연인에게 받은 코드를 넣으면 돼요.</p>
 </header>
 
 <div id="android" hidden>
@@ -51,8 +51,15 @@ var STORE = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
 var APP_STORE = 'https://apps.apple.com/kr/app/id6839071311';
 var INVITE_LOG_URL = 'https://ddmuhvsipupgcbidaxas.supabase.co/functions/v1/invite-visit';
 
-function intentUrl() {
-  return 'intent://#Intent;scheme=banppyeom;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
+function parsePost(search) {
+  var p = /[?&]p=([^&#]*)/.exec(search || '');
+  return p && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(p[1]) ? p[1].toLowerCase() : null;
+}
+function appPath(post) {
+  return post ? 'lounge/post/' + post : '';
+}
+function intentUrl(post) {
+  return 'intent://' + appPath(post) + '#Intent;scheme=banppyeom;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(STORE) + ';end';
 }
 function isIos(ua, touchPoints) {
   return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touchPoints > 1);
@@ -65,6 +72,12 @@ function parseFrom(search) {
 if (typeof document !== 'undefined') {
   var $ = function (id) { return document.getElementById(id); };
   var src = parseFrom(location.search);
+  var post = parsePost(location.search);
+  if (post) {
+    $('title').textContent = '반뼘 라운지 글이에요';
+    $('lead').textContent = '반뼘 앱에서 열면 그 글이 바로 보여요';
+    $('iosOpen').href = 'banppyeom://' + appPath(post);
+  }
   var track = function (event, button) {
     if (!INVITE_LOG_URL) return;
     var b = { event: event, from: src.from, m: src.m, has_code: false, page: 'open' };
@@ -79,11 +92,11 @@ if (typeof document !== 'undefined') {
 
   if (/Android/i.test(navigator.userAgent)) {
     $('android').hidden = false;
-    $('open').href = intentUrl();
+    $('open').href = intentUrl(post);
     $('open').addEventListener('click', function () { track('invite_web_tapped', 'open_app'); });
     var KEY = 'banppyeom-open-tried', tried = false;
     try { tried = sessionStorage.getItem(KEY) === '1'; sessionStorage.setItem(KEY, '1'); } catch (e) {  }
-    if (!tried) setTimeout(function () { location.href = intentUrl(); }, 300);
+    if (!tried) setTimeout(function () { location.href = intentUrl(post); }, 300);
   } else if (isIos(navigator.userAgent, navigator.maxTouchPoints || 0)) {
     $('ios').hidden = false;
     $('iosOpen').addEventListener('click', function () { track('invite_web_tapped', 'open_app'); });
