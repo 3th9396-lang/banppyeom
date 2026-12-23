@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5X56C33DFG.com.pantarei.banppyeom"],
+        "components": [
+          { "/": "/open/*" },
+          { "/": "/open" },
+          { "/": "/invite/*" },
+          { "/": "/invite" }
+        ]
+      }
+    ]
+  }
+}
