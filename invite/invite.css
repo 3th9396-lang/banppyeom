@@ -20,6 +20,7 @@ h1{font-size:clamp(26px,7.4vw,38px);line-height:1.25;letter-spacing:-.035em;marg
 h2{font-size:24px;line-height:1.32;letter-spacing:-.03em;margin:0;text-wrap:balance;font-weight:800}
 p{margin:0}
 .lead{color:var(--sub);font-size:17px;margin-top:12px}
+.lead .paste{display:block;color:var(--ink);font-size:21px;line-height:1.45;letter-spacing:-.02em;margin-top:10px;text-wrap:balance}
 .sub{color:var(--sub);font-size:15px}
 .stack{display:flex;flex-direction:column;gap:14px}
 
