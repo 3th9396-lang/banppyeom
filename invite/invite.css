@@ -35,7 +35,7 @@ p{margin:0}
 .copy:focus-visible,.store:focus-visible,.open:focus-visible,.hint button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .open{display:inline-block;font-size:14px;font-weight:700;margin-top:10px}
 
-.shot{display:block;width:100%;border-radius:26px;border:7px solid #2B1F24;background:#fff;box-shadow:0 18px 40px rgba(120,50,80,.16)}
+.shot{display:block;width:100%;height:auto;border-radius:26px;border:7px solid #2B1F24;background:#fff;box-shadow:0 18px 40px rgba(120,50,80,.16)}
 .shot.cut{border-bottom:0;border-radius:26px 26px 0 0;box-shadow:none}
 .frame{overflow:hidden;border-radius:26px 26px 0 0}
 .feature{display:flex;flex-direction:column;gap:16px}
