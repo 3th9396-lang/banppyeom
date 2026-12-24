@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="연인이 반뼘으로 초대했어요">
+<meta property="og:description" content="둘이 고른 만큼만 하루를 나누는 커플 앱이에요">
+<meta property="og:image" content="https://banppyeom.co.kr/img/og.jpg">
+<title>반뼘 초대</title>
+<style>
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(img/s-p4.woff) format('woff')}@font-face{font-family:P;font-weight:700;font-display:swap;src:url(img/s-p7.woff) format('woff')}@font-face{font-family:P;font-weight:800;font-display:swap;src:url(img/s-p8.woff) format('woff')}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:P,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}[data-p=ios] .and,[data-p=android] .ios,[data-p=pc] .and{display:none!important}[hidden]{display:none!important}
+.tiles{display:flex}.tiles i{font-style:normal;font-weight:800;display:grid;place-items:center}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+html{color-scheme:light}body{background:#F8A9C2;color:#3B2230}
+.wrap{max-width:480px;margin:0 auto}
+.top{padding:max(16px,env(safe-area-inset-top)) 22px 0;font-weight:800;font-size:17px}
+.stage{padding:14px 22px 26px;text-align:center}
+.say{position:relative;display:inline-block;background:#fff;border-radius:26px;padding:13px 24px 14px;font-weight:800;font-size:clamp(25px,7.4vw,32px);line-height:1.25;letter-spacing:-.03em;margin-right:min(18vw,70px);white-space:nowrap}
+.say:after{content:"";position:absolute;left:34%;bottom:-13px;border:14px solid transparent;border-top-color:#fff;border-bottom:0;border-left-width:4px}
+.seats{display:flex;justify-content:center;margin-top:20px}
+.seat{width:min(41vw,176px);aspect-ratio:1;border-radius:50%;position:relative}
+.seat img{width:100%;border-radius:50%}
+.seat.you{background:#fff;padding:5px;z-index:1}
+.seat.me{margin-left:-14px;border:3px dashed #fff;display:grid;place-items:center;font-weight:700;font-size:17px;line-height:1.3;color:#7A2F4D}
+.seat.me img{position:absolute;inset:0;background:#fff;padding:5px;width:100%;opacity:0;transform:scale(.6);transition:.45s cubic-bezier(.2,.9,.2,1)}
+.taken .seat.me img{opacity:1;transform:none}
+.sheet{background:#fff;border-radius:30px 30px 0 0;padding:22px 22px 30px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px}
+.lab span{color:#A93A62}
+.codebtn{display:block;width:100%}
+.tiles{gap:7px;margin:10px 0 16px}.tiles i{flex:1;aspect-ratio:1/1.08;max-height:58px;border-radius:15px;background:#FFE8EE;font-size:27px}
+.go{display:block;text-align:center;text-decoration:none;background:#3B2230;color:#fff;font-weight:800;font-size:18px;border-radius:18px;padding:16px}
+.how{margin-top:13px;font-size:15px;line-height:1.5}
+.alt{display:flex;gap:18px;margin-top:12px;font-size:14px;color:#7D5E6C}
+.after{background:#fff;padding:14px 22px 0}
+.after h2{font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:800}
+.after p{margin-top:8px}
+.after .cap{margin:18px -22px 0}
+.end{background:#FFE8EE;padding:26px 22px 40px;font-size:15px}.end p+p{margin-top:10px}.end small{display:block;margin-top:22px;font-size:13px;color:#7D5E6C}
+@media(max-height:600px){.top{padding-top:12px}.stage{padding:8px 22px 18px}.say{padding:9px 20px 10px}.seats{margin-top:17px}.seat{width:32vw}.sheet{padding-top:16px}.tiles{margin:7px 0 12px}.go{padding:13px}.how{margin-top:10px;font-size:14.5px}}
+
+.top a{text-decoration:none}
+.btns{display:grid;gap:8px}.alts a{color:#7D5E6C;font-size:14px;padding:6px 0}.alts{display:flex;gap:18px;margin-top:6px}
+.how b{white-space:nowrap}.life{font-size:13.5px;color:#7D5E6C;margin-top:6px}
+.none b{display:block;font-size:19px;line-height:1.35;margin-bottom:4px}.none{margin-bottom:16px;font-size:15px}
+.steps{background:#fff;padding:34px 22px 34px}.steps h2{font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:800}
+.steps li{margin-top:20px}.steps li p{font-size:16px;margin-bottom:9px}
+.steps figure{position:relative;border-radius:18px;overflow:hidden;border:1px solid #F3D6DF;background:#FFF6F7}.steps img{width:100%}
+.ring{position:absolute;border:3px solid #C8315F;border-radius:20px}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;box-shadow:0 -6px 20px rgba(80,30,50,.14);padding:10px 22px calc(10px + env(safe-area-inset-bottom,0px));transform:translateY(120%);visibility:hidden;transition:transform .25s,visibility .25s}
+.stick.on{transform:none;visibility:visible}.stick .go{max-width:436px;margin:0 auto;padding:14px}
+html[data-phone] body{padding-bottom:78px;background:#FFE8EE}
+html[data-p] .top,html[data-p] .stage{background:#F8A9C2}
+html[data-p] main{background:linear-gradient(#F8A9C2 60px,transparent 60px)}
+@media(prefers-reduced-motion:reduce){.stick{transition:none}}
+@media(min-width:700px){.wrap{padding-block:28px}.sheet{border-radius:30px 30px 0 0}.end{border-radius:0 0 30px 30px}}
+</style>
+</head>
+<body><div class="wrap">
+<div class="top"><a href="../index.html">반뼘</a></div>
+<header class="stage"><h1 class="say" id="title">옆자리 비워 뒀어</h1>
+<div class="seats"><div class="seat you"><img id="face" src="img/s-rabbit-happy.webp" width="512" height="512" alt="토끼 캐릭터"></div><div class="seat me"><span>내 자리</span><img src="img/s-dog-happy.webp" width="512" height="512" alt=""></div></div></header>
+<main>
+<div class="sheet">
+<div id="ok" hidden><button class="codebtn" id="copy" type="button"><span class="lab">연인이 보낸 코드 <span id="copied" aria-live="polite">눌러서 복사</span></span><span class="tiles" id="code"></span></button></div>
+<div class="none" id="none" hidden><b>연인에게 받은 코드는 앱에서 넣어요</b>반뼘은 둘이서만 하루를 나누는 커플 앱이에요.</div>
+<div class="none" id="bad" hidden><b>링크에서 코드를 읽지 못했어요</b>받은 초대 글의 링크를 다시 눌러 주세요. 안 되면 연인에게 새 코드를 받아 주세요.</div>
+<noscript><div class="none"><b>받은 코드는 앱에서 넣어요</b>반뼘을 설치하고 커플 연결 화면에 초대 글의 6자리를 넣어 주세요.</div></noscript>
+<div class="btns"><a class="go" id="toAppStore" href="https://apps.apple.com/kr/app/id6839071311">App Store에서 반뼘 받기</a><a class="go" id="toPlay" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom">Google Play에서 반뼘 받기</a></div>
+<div id="how" hidden><p class="how ios" id="howPhone">설치하고 로그인한 뒤 <b>연인에게 코드를 받았어요</b>를 눌러 붙여 넣으면 연결돼요.</p><p class="how and">설치하고 로그인하면 코드가 들어가 있어요. <b>연결하기</b>만 눌러 주세요.</p><p class="how" id="pcNote" hidden>휴대폰에서 초대 링크를 여는 게 가장 쉬워요. 반뼘이 이미 있으면 위 코드를 앱에 넣어 주세요.</p>
+<p class="life">코드는 만든 뒤 48시간 동안 쓸 수 있어요. 지났다면 연인에게 새 코드를 받아 주세요.</p></div>
+<div class="alts" id="alts"><a class="alt" id="openApp" href="#" hidden>앱이 이미 있어요</a></div>
+</div>
+<section class="after"><h2>둘 다 앉으면<br>서로의 하루가 켜져요</h2><p>연인 얼굴 위에 지금이 한 줄로 떠요.</p><img class="cap" src="img/s-home.webp" width="1080" height="1430" alt="반뼘 홈 화면 예시. 회사에서 5시간째" loading="lazy" style="width:calc(100% + 44px);max-width:none"></section>
+<section class="steps" id="steps"><h2>코드는 여기에 넣어요</h2><ol>
+<li class="ios"><p>로그인한 뒤 아래 줄을 눌러요. 위에 있는 ‘연인을 초대할게요’는 보내는 쪽 버튼이에요.</p><figure><img src="img/s-row.webp" width="1080" height="250" alt="커플 연결 화면의 연인에게 코드를 받았어요 줄" loading="lazy"><span class="ring" style="left:3.5%;right:3.5%;top:5%;height:87%"></span></figure></li>
+<li class="ios"><p><b>붙여넣기</b>를 누르고 <b>연결하기</b>를 눌러요. 아이폰이 물어보면 ‘붙여넣기 허용’을 눌러 주세요.</p><figure><img src="img/s-sheet.webp" width="1080" height="710" alt="받은 코드 넣기 창" loading="lazy"><span class="ring" style="left:72%;right:3.4%;top:16.6%;height:16.5%"></span></figure></li>
+<li class="and"><p>로그인하면 코드가 들어가 있어요. <b>연결하기</b>만 눌러요. 칸이 비어 있으면 ‘붙여넣기’를 먼저 눌러 주세요.</p><figure><img src="img/s-filled.webp" width="1080" height="625" alt="코드가 채워진 받은 코드 넣기 창" loading="lazy"><span class="ring" style="left:3.6%;right:3.6%;top:67%;height:28%"></span></figure></li>
+</ol></section>
+<section class="end"><p><b>위치는 둘 다 켜야 보여요.</b> 멈추는 건 혼자서도 바로 돼요.</p><p>아이폰과 안드로이드끼리도 연결되고, 무료로 시작해요.</p><small>화면 속 이름과 장소, 코드는 예시예요 · 만 18세 이상<br>판타레이 · <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a></small></section>
+</main></div>
+<div class="stick" id="stick"><a class="go" id="toStore" href="#">반뼘 받기</a></div>
+<script>
+var PACKAGE = 'com.pantarei.banppyeom';
+var APP_STORE_ID = '6839071311';
+var APP_STORE = 'https://apps.apple.com/kr/app/id' + APP_STORE_ID;
+var INVITE_LOG_URL = '';
+
+function parseCode(search) {
+  var m = /[?&]c=([^&#]*)/.exec(search || '');
+  var c = m ? m[1] : '';
+  try { c = decodeURIComponent(c); } catch (e) { return null; }
+  return /^[A-Z0-9]{6}$/.test(c) ? c : null;
+}
+
+function hasCodeParam(search) {
+  return /[?&]c=/.test(search || '');
+}
+
+function parseFrom(search) {
+  var f = /[?&]from=([^&#]*)/.exec(search || ''), m = /[?&]m=([^&#]*)/.exec(search || '');
+  return {
+    from: f && /^[a-z0-9_]{1,20}$/.test(f[1]) ? f[1] : null,
+    m: m && /^[0-9]{1,2}$/.test(m[1]) ? m[1] : null
+  };
+}
+
+function playUrl(code) {
+  return 'https://play.google.com/store/apps/details?id=' + PACKAGE + (code ? '&referrer=' + encodeURIComponent('invite=' + code) : '');
+}
+
+function intentUrl(code) {
+  return 'intent://accept/' + code + '#Intent;scheme=banppyeom;package=' + PACKAGE +
+    ';S.browser_fallback_url=' + encodeURIComponent(playUrl(code)) + ';end';
+}
+
+function appUrl(code) {
+  return 'banppyeom://accept/' + code;
+}
+
+function isIos(ua, touchPoints) {
+  return /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && touchPoints > 1);
+}
+
+function logBody(event, props) {
+  var b = { event: event, from: props.from || null, m: props.m || null, has_code: !!props.has_code };
+  if (props.button) b.button = props.button;
+  return b;
+}
+
+function copyBySelect(code) {
+  var t = document.createElement('textarea');
+  t.value = code; t.setAttribute('readonly', '');
+  t.style.position = 'fixed'; t.style.top = '0'; t.style.left = '0'; t.style.opacity = '0';
+  document.body.appendChild(t);
+  var ok = false;
+  try {
+    t.select();
+    t.setSelectionRange(0, code.length);
+    ok = !!document.execCommand('copy');
+  } catch (e) { ok = false; }
+  document.body.removeChild(t);
+  return ok;
+}
+
+if (typeof document !== 'undefined') {
+  var $ = function (id) { return document.getElementById(id); };
+  var search = location.search;
+  var code = parseCode(search);
+  var src = parseFrom(search);
+  var ios = isIos(navigator.userAgent, navigator.maxTouchPoints || 0);
+  var android = /Android/i.test(navigator.userAgent);
+
+  var track = function (event, props) {
+    if (!INVITE_LOG_URL) return;
+    var body = JSON.stringify(logBody(event, { from: src.from, m: src.m, has_code: !!code, button: props && props.button }));
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(INVITE_LOG_URL, new Blob([body], { type: 'text/plain' }))) return;
+      if (typeof fetch === 'function') fetch(INVITE_LOG_URL, { method: 'POST', body: body, keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer' }).catch(function () {});
+    } catch (e) {  }
+  };
+  track('invite_web_viewed');
+
+  var a = $('toAppStore'), g = $('toPlay');
+  a.href = APP_STORE; g.href = playUrl(code);
+  if (ios || android) {
+    var other = ios ? g : a;
+    (ios ? a : g).textContent = ios ? 'App Store에서 반뼘 받기' : 'Google Play에서 반뼘 받기';
+    other.className = 'alt';
+    other.textContent = ios ? '안드로이드폰이에요' : '아이폰이에요';
+    $('alts').appendChild(other);
+    document.documentElement.setAttribute('data-phone', '1');
+    var main = ios ? a : g, low = $('toStore');
+    low.textContent = main.textContent; low.href = main.href;
+    low.addEventListener('click', function () { track('invite_web_tapped', { button: ios ? 'app_store' : 'google_play' }); if (code && copyBySelect(code)) copied(true); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      $('stick').className = !e.isIntersecting && e.boundingClientRect.top < 0 ? 'stick on' : 'stick';
+    }).observe(main);
+  }
+  document.documentElement.setAttribute('data-p', android && code ? 'android' : ios ? 'ios' : 'pc');
+
+  var copied = function (ok) {
+    $('copied').textContent = ok ? '복사했어요' : '6자리를 직접 적어 주세요';
+    if (ok) document.documentElement.className = 'taken';
+  };
+  var copyCode = function () {
+    if (copyBySelect(code)) return copied(true);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { copied(true); }, function () { copied(false); });
+    } else copied(false);
+  };
+
+  if (code) {
+    $('ok').hidden = false;
+    $('how').hidden = false;
+    var box = $('code');
+    for (var i = 0; i < code.length; i++) { var t = document.createElement('i'); t.textContent = code.charAt(i); box.appendChild(t); }
+    var onCopy = function () { track('invite_web_tapped', { button: 'copy' }); copyCode(); };
+    $('copy').addEventListener('click', onCopy);
+    a.addEventListener('click', function () { track('invite_web_tapped', { button: 'app_store' }); if (copyBySelect(code)) copied(true); });
+    g.addEventListener('click', function () { track('invite_web_tapped', { button: 'google_play' }); if (copyBySelect(code)) copied(true); });
+    if (android || ios) {
+      var open = $('openApp');
+      open.hidden = false;
+      open.href = android ? intentUrl(code) : appUrl(code);
+      open.addEventListener('click', function () { track('invite_web_tapped', { button: 'open_app' }); });
+    } else {
+      $('pcNote').hidden = false;
+      $('howPhone').hidden = true;
+    }
+  } else {
+    a.addEventListener('click', function () { track('invite_web_tapped', { button: 'app_store' }); });
+    g.addEventListener('click', function () { track('invite_web_tapped', { button: 'google_play' }); });
+    if (hasCodeParam(search)) {
+      $('bad').hidden = false;
+      $('title').textContent = '어, 코드가 안 보여';
+      $('face').src = 'img/s-rabbit-sulky.webp';
+    } else {
+      $('none').hidden = false;
+    }
+  }
+}
+</script>
+</body>
+</html>
