@@ -11,7 +11,7 @@
 <title>반뼘 초대</title>
 <style>
 @font-face{font-family:P;font-weight:400;font-display:swap;src:url(img/s-p4.woff?v=2) format('woff')}@font-face{font-family:P;font-weight:700;font-display:swap;src:url(img/s-p7.woff?v=2) format('woff')}@font-face{font-family:P;font-weight:800;font-display:swap;src:url(img/s-p8.woff?v=2) format('woff')}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}p,small,.none{text-wrap:pretty}html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:P,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
 h1,h2,p,ol,ul,figure{margin:0;padding:0}ol,ul{list-style:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 a{color:inherit}[data-p=ios] .and,[data-p=android] .ios,[data-p=pc] .and{display:none!important}[hidden]{display:none!important}
@@ -46,7 +46,7 @@ html{color-scheme:light}body{background:#F8A9C2;color:#3B2230}
 @media(max-height:600px){.top{padding-top:12px}.stage{padding:8px 22px 18px}.say{padding:9px 20px 10px}.seats{margin-top:17px}.seat{width:32vw}.sheet{padding-top:16px}.tiles{margin:7px 0 12px}.go{padding:13px}.how{margin-top:10px;font-size:14.5px}}
 
 .top a{text-decoration:none}
-.btns{display:grid;gap:8px}.alts a{color:#7D5E6C;font-size:14px;padding:6px 0}.alts{display:flex;gap:18px;margin-top:6px}
+.btns{display:grid;gap:8px}.alts a{color:#7D5E6C;font-size:14px;padding:12px 6px;margin:0 -6px}.alts{display:flex;gap:18px;margin:0 0 -6px}
 .how b{white-space:nowrap}.life{font-size:13.5px;color:#7D5E6C;margin-top:6px}
 .none b{display:block;font-size:19px;line-height:1.35;margin-bottom:4px}.none{margin-bottom:16px;font-size:15px}
 .steps{background:#fff;padding:34px 22px 34px}.steps h2{font-size:25px;line-height:1.3;letter-spacing:-.03em;font-weight:800}
@@ -70,20 +70,20 @@ html[data-p] main{background:linear-gradient(#F8A9C2 60px,transparent 60px)}
 <div class="sheet">
 <div id="ok" hidden><button class="codebtn" id="copy" type="button"><span class="lab">연인이 보낸 코드 <span id="copied" aria-live="polite">눌러서 복사</span></span><span class="tiles" id="code"></span></button></div>
 <div class="none" id="none" hidden><b>연인에게 받은 코드는 앱에서 넣어요</b>반뼘은 둘이서만 하루를 나누는 커플 앱이에요.</div>
-<div class="none" id="bad" hidden><b>링크에서 코드를 읽지 못했어요</b>받은 초대 글의 링크를 다시 눌러 주세요. 안 되면 연인에게 새 코드를 받아 주세요.</div>
+<div class="none" id="bad" hidden><b>링크에서 코드를 읽지 못했어요</b>받은 초대 글의 링크를 다시 눌러&nbsp;주세요. 안 되면 연인에게 새 코드를 받아&nbsp;주세요.</div>
 <noscript><div class="none"><b>받은 코드는 앱에서 넣어요</b>반뼘을 설치하고 커플 연결 화면에 초대 글의 6자리를 넣어 주세요.</div></noscript>
 <div class="btns"><a class="go" id="toAppStore" href="https://apps.apple.com/kr/app/id6839071311">App Store에서 반뼘 받기</a><a class="go" id="toPlay" href="https://play.google.com/store/apps/details?id=com.pantarei.banppyeom">Google Play에서 반뼘 받기</a></div>
-<div id="how" hidden><p class="how ios" id="howPhone">설치하고 로그인한 뒤 <b>연인에게 코드를 받았어요</b>를 눌러 붙여 넣으면 연결돼요.</p><p class="how and">설치하고 로그인하면 코드가 들어가 있어요. <b>연결하기</b>만 눌러 주세요.</p><p class="how" id="pcNote" hidden>휴대폰에서 초대 링크를 여는 게 가장 쉬워요. 반뼘이 이미 있으면 위 코드를 앱에 넣어 주세요.</p>
-<p class="life">코드는 만든 뒤 48시간 동안 쓸 수 있어요. 지났다면 연인에게 새 코드를 받아 주세요.</p></div>
+<div id="how" hidden><p class="how ios" id="howPhone">설치하고 로그인한 뒤 <b>연인에게 코드를 받았어요</b>를 눌러 붙여 넣으면 연결돼요.</p><p class="how and">설치하고 로그인하면 코드가 들어가 있어요. <b>연결하기</b>만 눌러&nbsp;주세요.</p><p class="how" id="pcNote" hidden>휴대폰에서 초대 링크를 여는 게 가장 쉬워요. 반뼘이 이미 있으면 위 코드를 앱에 넣어 주세요.</p>
+<p class="life">코드는 만든 뒤 48시간 동안 쓸 수 있어요. 지났다면 연인에게 새 코드를 받아&nbsp;주세요.</p></div>
 <div class="alts" id="alts"><a class="alt" id="openApp" href="#" hidden>앱이 이미 있어요</a></div>
 </div>
 <section class="after"><h2>둘이 연결되면<br>서로의 하루가 보여요</h2><p>연인 얼굴 위에 지금이 한 줄로 떠요.</p><img class="cap" src="img/s-home.webp" width="1080" height="1430" alt="반뼘 홈 화면 예시. 회사에서 5시간째" loading="lazy" style="width:calc(100% + 44px);max-width:none"></section>
 <section class="steps" id="steps"><h2>코드는 여기에 넣어요</h2><ol>
 <li class="ios"><p>로그인한 뒤 아래 줄을 눌러요. 위에 있는 ‘연인을 초대할게요’는 보내는 쪽 버튼이에요.</p><figure><img src="img/s-row.webp" width="1080" height="250" alt="커플 연결 화면의 연인에게 코드를 받았어요 줄" loading="lazy"><span class="ring" style="left:3.5%;right:3.5%;top:5%;height:87%"></span></figure></li>
-<li class="ios"><p><b>붙여넣기</b>를 누르고 <b>연결하기</b>를 눌러요. 아이폰이 물어보면 ‘붙여넣기 허용’을 눌러 주세요.</p><figure><img src="img/s-sheet.webp" width="1080" height="710" alt="받은 코드 넣기 창" loading="lazy"><span class="ring" style="left:72%;right:3.4%;top:16.6%;height:16.5%"></span></figure></li>
-<li class="and"><p>로그인하면 코드가 들어가 있어요. <b>연결하기</b>만 눌러요. 칸이 비어 있으면 ‘붙여넣기’를 먼저 눌러 주세요.</p><figure><img src="img/s-filled.webp" width="1080" height="625" alt="코드가 채워진 받은 코드 넣기 창" loading="lazy"><span class="ring" style="left:3.6%;right:3.6%;top:67%;height:28%"></span></figure></li>
+<li class="ios"><p><b>붙여넣기</b>를 누르고 <b>연결하기</b>를 눌러요. 아이폰이 물어보면 ‘붙여넣기 허용’을 눌러&nbsp;주세요.</p><figure><img src="img/s-sheet.webp" width="1080" height="710" alt="받은 코드 넣기 창" loading="lazy"><span class="ring" style="left:72%;right:3.4%;top:16.6%;height:16.5%"></span></figure></li>
+<li class="and"><p>로그인하면 코드가 들어가 있어요. <b>연결하기</b>만 눌러요. 칸이 비어 있으면 ‘붙여넣기’를 먼저 눌러&nbsp;주세요.</p><figure><img src="img/s-filled.webp" width="1080" height="625" alt="코드가 채워진 받은 코드 넣기 창" loading="lazy"><span class="ring" style="left:3.6%;right:3.6%;top:67%;height:28%"></span></figure></li>
 </ol></section>
-<section class="end"><p><b>위치는 둘 다 켜야 보여요.</b> 멈추는 건 혼자서도 바로 돼요.</p><p>아이폰과 안드로이드끼리도 연결되고, 무료로 시작해요.</p><small>화면 속 이름과 장소, 코드는 예시예요 · 만 18세 이상<br>판타레이 · <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a></small></section>
+<section class="end"><p><b>위치는 둘 다 켜야 보여요.</b> 멈추는 건 혼자서도 바로&nbsp;돼요.</p><p>아이폰과 안드로이드끼리도 연결되고, 무료로 시작해요.</p><small>화면 속 이름과 장소, 코드는 예시예요 · 만 18세 이상<br>판타레이 · <a href="mailto:pantarei.korea@gmail.com">pantarei.korea@gmail.com</a></small></section>
 </main></div>
 <div class="stick" id="stick"><a class="go" id="toStore" href="#">반뼘 받기</a></div>
 <script>
