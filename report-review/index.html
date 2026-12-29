@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>첫 리포트 검수</title>
+<style>
+  :root{color-scheme:light dark;--bg:#fff;--ink:#2b1d24;--sub:#75636b;--line:#eadfe3;--soft:#fbf3f5;--warn:#9a3412;--accent:#c44e79}
+  @media (prefers-color-scheme:dark){:root{--bg:#1a1216;--ink:#f6ecef;--sub:#b9a6ae;--line:#3a2a31;--soft:#251a1f;--warn:#fdba74;--accent:#f29bb8}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+  main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
+  h1{font-size:20px;line-height:1.4;margin:0}
+  h2{font-size:17px;line-height:1.45;margin:0 0 8px}
+  p{margin:0}
+  .meta{color:var(--sub);font-size:14px;margin-top:4px}
+  .warn{color:var(--warn);font-weight:700;font-size:15px;margin-top:8px}
+  .tabs{display:flex;gap:8px;margin:16px 0 0}
+  button{font:inherit;font-weight:700;min-height:48px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);flex:1}
+  button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+  button:disabled{opacity:.45}
+  section{padding:20px 0;border-bottom:1px solid var(--line)}
+  .row{margin-top:8px}
+  .label{display:block;color:var(--sub);font-size:13px}
+  nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1 id="head">불러오는 중이에요</h1>
+<p class="meta" id="meta"></p>
+<p class="warn" id="warn" hidden></p>
+<div class="tabs" id="tabs" hidden></div>
+<div id="cards"></div>
+</main>
+<nav id="nav" hidden><button id="prev" type="button">이전 쌍</button><button id="next" type="button">다음 쌍</button></nav>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function () {
+  var API = 'https://ddmuhvsipupgcbidaxas.supabase.co/functions/v1/first-report-page';
+  var tg = window.Telegram && window.Telegram.WebApp;
+  var $ = function (id) { return document.getElementById(id); };
+  var at = Math.max(0, parseInt(new URLSearchParams(location.search).get('n') || '0', 10) || 0), page = null, who = 0, busy = false;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function fail(title, text) { $('head').textContent = title; $('meta').textContent = text; $('warn').hidden = $('tabs').hidden = true; $('cards').textContent = ''; $('nav').hidden = !page; }
+  function draw() {
+    var p = page.people[who] || page.people[0];
+    $('head').textContent = (page.at + 1) + '/' + page.total + ' · 커플 ' + page.couple;
+    $('meta').textContent = Number(page.end.slice(5, 7)) + '월 ' + Number(page.end.slice(8, 10)) + '일에 30일째' + (page.paused ? ' · 보류 중' : page.opens ? ' · 아침 8시에 열려요' : '') + ' · 내보내기는 텔레그램 카드에서 눌러 주세요';
+    $('warn').hidden = !page.flags.length;
+    $('warn').textContent = '확인할 것: ' + page.flags.join(' / ');
+    var tabs = $('tabs'); tabs.textContent = ''; tabs.hidden = page.people.length < 2;
+    page.people.forEach(function (x, i) {
+      var b = el('button', '', (i ? '둘째' : '첫째') + ' 분에게 보이는 글'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === who));
+      b.onclick = function () { who = i; draw(); }; tabs.appendChild(b);
+    });
+    var box = $('cards'); box.textContent = '';
+    p.cards.forEach(function (c) {
+      var s = el('section'); s.appendChild(el('h2', '', c.no + '. ' + c.title));
+      c.lines.forEach(function (l) { var r = el('div', 'row'); if (l.label) r.appendChild(el('span', 'label', l.label)); r.appendChild(el('p', '', l.text.replace(/#/g, '#\u2060'))); s.appendChild(r); });
+      box.appendChild(s);
+    });
+    $('nav').hidden = page.total < 2;
+  }
+  function load(n) {
+    if (busy) return; busy = true; $('prev').disabled = $('next').disabled = true;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store', body: JSON.stringify({ initData: tg.initData, n: n }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) return r.code === 'expired' ? fail('시간이 지났어요', '텔레그램 카드에서 다시 열어 주세요.') : r.code === 'server_error' || r.code === 'not_configured' ? fail('지금은 불러올 수 없어요', '잠시 뒤 다시 열어 주세요.') : fail('열 수 없어요', '이 쪽은 정해진 사람만 볼 수 있어요.');
+        if (!r.total) { page = null; return fail('남은 리포트가 없어요', '모두 나갔어요.'); }
+        page = r; at = r.at; who = 0; draw(); window.scrollTo(0, 0);
+      })
+      .catch(function () { fail('인터넷이 끊겼어요', '이어지면 다시 열어 주세요.'); })
+      .then(function () { busy = false; $('prev').disabled = $('next').disabled = false; });
+  }
+  $('prev').onclick = function () { load(at - 1); };
+  $('next').onclick = function () { load(at + 1); };
+  if (!tg || !tg.initData) return fail('텔레그램에서 열어 주세요', '검수 카드의 [전체 글 읽기]를 누르면 보여요.');
+  tg.ready(); tg.expand(); load(at);
+})();
+</script>
+</body>
+</html>
